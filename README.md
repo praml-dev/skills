@@ -20,11 +20,10 @@ One checkout lives in `${XDG_DATA_HOME:-$HOME/.local/share}/praml-skills`. Indiv
 
 | Agent | Skill directory |
 | --- | --- |
-| Pi | `${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}/skills` |
-| Codex CLI | `~/.agents/skills` |
+| Pi and Codex CLI | `~/.agents/skills` |
 | Claude Code | `~/.claude/skills` |
 
-Add `~/.local/bin` to PATH if needed.
+Pi and Codex share the same discovery directory; selecting either makes the skills available to both. The installer removes its own obsolete Pi links when a shared replacement exists. Claude Code uses its own directory. Add `~/.local/bin` to PATH if needed.
 
 ```bash
 praml-skills status
@@ -33,7 +32,7 @@ praml-skills install --all
 praml-skills uninstall
 ```
 
-Updates require a clean checkout on main and fast-forward history. Existing managed installations are refreshed; unrelated skills are not overwritten. Uninstall removes managed links but retains the checkout. Restart agents after changes. In Baibysitter, provision a reviewed revision on the host and expose the skills read-only; do not update them from inside workers.
+Updates require a clean checkout on main and fast-forward history. Existing managed installations are refreshed, including newly added skills; obsolete managed links are removed. Unrelated skills are not overwritten. Uninstall removes managed links but retains the checkout. Restart agents after changes. In Baibysitter, provision a reviewed revision on the host and expose the skills read-only; do not update them from inside workers.
 
 ## Usage
 
@@ -45,7 +44,7 @@ Ask for a task in natural language or explicitly select a skill. For example:
 | Codex CLI | `$development-workflow Add pagination` |
 | Claude Code | `/development-workflow Add pagination` |
 
-Use the orchestrator for end-to-end work or individual skills for particular phases. No additional MCP server, subagent extension or hosting service is required for local workflows.
+Use the orchestrator for end-to-end work or individual skills for particular phases. No additional MCP server, subagent extension or hosting service is required for local workflows. Claude Code may already provide a bundled code-review skill; the personal skill takes precedence in supported versions. Check the agent's skill list if names collide. See [Pi](https://pi.dev/docs/latest/skills), [Codex](https://developers.openai.com/codex/skills) and [Claude Code](https://code.claude.com/docs/en/skills) for discovery details.
 
 ### Skills
 
