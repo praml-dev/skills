@@ -23,7 +23,7 @@ One checkout lives in `${XDG_DATA_HOME:-$HOME/.local/share}/praml-skills`. Indiv
 | Pi and Codex CLI | `~/.agents/skills` |
 | Claude Code | `~/.claude/skills` |
 
-Pi and Codex share the same discovery directory; selecting either makes the skills available to both. The installer removes its own obsolete Pi links when a shared replacement exists. Claude Code uses its own directory. Add `~/.local/bin` to PATH if needed.
+Pi and Codex share the same discovery directory; selecting either makes the skills available to both. The installer removes its own obsolete Pi links when a shared replacement exists. For an installation using the original installer, repeat the curl command once to migrate to the current installer. Claude Code uses its own directory. Add `~/.local/bin` to PATH if needed.
 
 ```bash
 praml-skills status
