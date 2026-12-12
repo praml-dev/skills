@@ -10,6 +10,35 @@ Our approach is adaptive: lightweight for small changes, structured for complex 
 
 The collection is under development. It will combine original skills with carefully reviewed and adapted upstream skills.
 
+## Usage
+
+Make the required directories under `skills/` available to your coding agent using its native skill discovery mechanism. For Pi, configure the skill paths or install the collection through Pi's supported mechanisms. Keep shared skills separate from project-specific instructions.
+
+### Project configuration
+
+Declare project-specific workflow preferences in the project's `AGENTS.md`. A project may optionally designate a separate documentation repository for workflow documents and durable project knowledge.
+
+Example:
+
+```markdown
+## Documentation
+- Documentation repository: https://git.example.org/team/project-docs.git
+- Local checkout: ../project-docs
+- Task documents: tasks/
+- Architecture decisions: architecture/decisions/
+```
+
+These are human-readable instructions, not a required machine-readable configuration schema. The local checkout and directory layout are examples; use the project's actual configuration.
+
+When a documentation repository is configured, use it for the documentation assigned to it by the project, including research, plans, design decisions and handover documents as appropriate. Link related task documents from issues or change requests. Record relevant source repository revisions when useful. Follow the documentation repository's own instructions and authorized Git workflow; do not assume permission to clone, commit or push, or bypass sandbox restrictions.
+
+Without a separate documentation repository, keep durable knowledge in the project repository and task-specific notes in the issue or change request when available. Temporary artifacts may use `.agents/artifacts/` or another project-approved location. If no persistent destination is accessible, return the documents to the user or coordinator for handoff.
+
+### Available skills
+
+- [show-me](skills/show-me/SKILL.md): explain software with focused visual outlines.
+- [visual-pr](skills/visual-pr/SKILL.md): prepare concise visual change descriptions for reviewers.
+
 ## License
 
 Original content is licensed under the [MIT License](LICENSE). Third-party skills retain their applicable licenses and attribution; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

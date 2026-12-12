@@ -9,3 +9,7 @@ Before importing or updating an external skill, inspect the license at the exact
 ## Initial skill imports
 
 Do not run smoke tests during initial imports of upstream skills. Do not mention smoke tests or their absence in UPSTREAM.md or README.md. License and provenance review remain mandatory.
+
+## Project documentation repositories
+
+Support an optional, project-specific documentation repository declared in the project's AGENTS.md or equivalent project configuration. Treat its URL, checkout path, document layout and publication rules as project settings, not hard-coded skill defaults. Research, planning, design, implementation and handover skills must honor the configured documentation destination. If none is configured, use project documentation for durable knowledge and issues or change requests for task notes when available. Temporary artifacts are optional. Respect repository instructions, authorization and sandbox boundaries; hand off documents when the destination is inaccessible. Do not assume a particular Git hosting provider.
