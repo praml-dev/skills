@@ -118,6 +118,8 @@ function expandSkill(command: string): string {
 
 ### guidance
 
+Check the target renderer before choosing Mermaid or HTML. If support is unknown or absent, use fenced text diagrams or a self-contained artifact with an accessible link. Do not assume hosting-specific rendering or upload capabilities.
+
 Place each visual next to the short text it supports. Keep only the calls, files, props, states, and boundaries needed to answer the user's current question or the options to resolve the current discussion point.
 
 You may use one of these, you may use several, it is unlikely you will use all of them. Use your judgement and don't overwhelm the user.

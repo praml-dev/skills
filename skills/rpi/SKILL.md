@@ -5,7 +5,7 @@ description: Research, plan, implement and verify software changes using an adap
 
 # Research, Plan, Implement
 
-Read project instructions and [documentation rules](references/documentation.md). Choose the shortest appropriate flow using [workflow](references/workflow.md). Honor explicit phase requests and existing decisions.
+Read project instructions and [documentation rules](references/documentation.md). Choose the shortest appropriate flow using [workflow](references/workflow.md). Honor explicit phase requests and existing decisions. Use git-workflow for Git operations and hosted collaboration; let it select provider skills and resolve separate issue trackers and CI services.
 
 Load relevant phase instructions:
 - [Research](references/research.md)

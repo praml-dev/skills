@@ -17,3 +17,7 @@ Support an optional, project-specific documentation repository declared in the p
 ## Contribution workflow
 
 Create a dedicated branch and pull request for each coherent change. Prefer atomic multi-file commits. Leave merging to the maintainer; do not commit directly to main or rewrite its history without explicit authorization.
+
+## Provider-neutral skills
+
+Delegate Git operations and hosted collaboration to git-workflow. Keep provider-specific commands, authentication and API details in provider skills. Resolve issue trackers and CI independently. Preserve draft and coordinator handoff when publication is unavailable.
