@@ -38,7 +38,16 @@ Without a separate documentation repository, keep durable knowledge in the proje
 
 Optionally declare the hosting provider, target remote, integration branch and publication rules in project instructions. Issue tracking and CI may use separate services. See [git-workflow](skills/git-workflow/SKILL.md) for provider selection and capability fallback.
 
+### Workflow composition
+
+Use `development-workflow` to select and coordinate phases, or invoke `research`, `design`, `plan`, `implement`, `verify`, `code-review` and `handover` independently. Make the phase skills available alongside `development-workflow`; it loads their instructions rather than duplicating them.
+
 ### Available skills
+
+- [research](skills/research/SKILL.md): Investigate existing behavior and source evidence.
+- [design](skills/design/SKILL.md): Compare alternatives and record decisions.
+- [plan](skills/plan/SKILL.md): Define verifiable implementation increments.
+- [implement](skills/implement/SKILL.md): Execute authorized changes incrementally.
 
 - [handover](skills/handover/SKILL.md): Preserve resumable task context and transfer ownership.
 
@@ -56,7 +65,7 @@ Optionally declare the hosting provider, target remote, integration branch and p
 
 - [improve-agents-md](skills/improve-agents-md/SKILL.md): improve project instructions while preserving essential constraints.
 
-- [rpi](skills/rpi/SKILL.md): adaptive research, design, planning, implementation and verification.
+- [development-workflow](skills/development-workflow/SKILL.md): adaptive orchestration of standalone workflow skills.
 - [show-me](skills/show-me/SKILL.md): explain software with focused visual outlines.
 - [visual-pr](skills/visual-pr/SKILL.md): prepare concise visual change descriptions for reviewers.
 
