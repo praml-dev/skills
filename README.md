@@ -40,6 +40,8 @@ Optionally declare the hosting provider, target remote, integration branch and p
 
 ### Available skills
 
+- [handover](skills/handover/SKILL.md): Preserve resumable task context and transfer ownership.
+
 - [verify](skills/verify/SKILL.md): Risk-based verification and reproducible evidence.
 
 - [code-review](skills/code-review/SKILL.md): Evidence-based review of software changes.
