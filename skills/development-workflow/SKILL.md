@@ -1,9 +1,9 @@
 ---
-name: rpi
+name: development-workflow
 description: Coordinate adaptive research, design, planning, implementation and verification for software changes and resumed tasks. Select standalone workflow skills according to complexity, uncertainty, risk and explicit user requests.
 ---
 
-# RPI orchestration
+# Development workflow orchestration
 
 Read project instructions, [adaptive workflow](references/workflow.md) and [documentation rules](references/documentation.md). Inspect existing task evidence and decisions before selecting phases. Honor phase-only requests and stop at the requested boundary.
 

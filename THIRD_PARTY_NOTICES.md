@@ -10,9 +10,9 @@ HumanLayer, MIT, Copyright (c) 2026 HumanLayer. Source revision: `4d69d20f6e9b57
 
 HumanLayer, MIT, Copyright (c) 2026 HumanLayer. Source revision: `4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329`. See [license](skills/visual-pr/LICENSE) and [provenance and modifications](skills/visual-pr/UPSTREAM.md).
 
-## rpi
+## development-workflow
 
-Adapted from [HumanLayer skills](https://github.com/humanlayer/skills), pinned source revision `4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329`, MIT, Copyright (c) 2026 HumanLayer. Condensed and rewritten workflow and role guidance from `plugins/rpi/skills/rpi/`; see [provenance](skills/rpi/UPSTREAM.md) and [license](skills/rpi/LICENSE). Preserve the upstream copyright and permission notice.
+Adapted from [HumanLayer skills](https://github.com/humanlayer/skills), pinned source revision `4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329`, MIT, Copyright (c) 2026 HumanLayer. Condensed and rewritten workflow and role guidance from `plugins/rpi/skills/rpi/`; see [provenance](skills/development-workflow/UPSTREAM.md) and [license](skills/development-workflow/LICENSE). Preserve the upstream copyright and permission notice.
 
 ## improve-agents-md
 
