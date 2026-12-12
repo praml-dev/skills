@@ -40,6 +40,8 @@ Optionally declare the hosting provider, target remote, integration branch and p
 
 ### Available skills
 
+- [verify](skills/verify/SKILL.md): Risk-based verification and reproducible evidence.
+
 - [code-review](skills/code-review/SKILL.md): Evidence-based review of software changes.
 
 - [git-for-codeberg](skills/git-for-codeberg/SKILL.md): Codeberg and Forgejo collaboration via authorized tools.
