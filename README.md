@@ -4,31 +4,71 @@
 
 # Praml Dev Skills
 
-A shared collection of reusable skills for AI coding agents. This repository aims to provide consistent, agent-independent workflows for researching, planning, implementing, reviewing and verifying software changes across projects.
-
-Our approach is adaptive: lightweight for small changes, structured for complex tasks, and human-guided for fundamental decisions. Skills are intended to work both in regular development environments and inside isolated Baibysitter containers, with Pi as the first integration target.
-
-The collection is under development. It will combine original skills with carefully reviewed and adapted upstream skills.
+Portable [Agent Skills](https://agentskills.io/) for Pi, Codex CLI and Claude Code. Use lightweight workflows for simple tasks and explicit research, design, planning and verification for complex changes. Inspired by [HumanLayer skills](https://github.com/humanlayer/skills); see [the comparison](docs/humanlayer.md).
 
 ## Installation
 
-On Linux or macOS with Bash and Git:
+Requires Bash and Git on Linux or macOS. Review [install.sh](install.sh) before running:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/praml-dev/skills/main/install.sh | bash
 ```
 
-Inspect the script before executing it if desired. Installed agents are detected on PATH; select explicitly with `--pi`, `--codex`, `--claude` or `--all` after `bash -s --`. The installer uses a shared checkout under `${XDG_DATA_HOME:-$HOME/.local/share}/praml-skills` and individual skill symlinks. Existing unrelated skills are preserved. Run `praml-skills update` (or repeat the installer), `praml-skills status`, or `praml-skills uninstall` (retains checkout). Add `~/.local/bin` to PATH and restart agents after updates. Updates require a clean checkout and fast-forward history. In isolated environments install and update on the host.
+The installer detects agents on PATH. Select explicitly with `bash -s -- --pi`, `--codex`, `--claude` or `--all` after the pipe.
+
+One checkout lives in `${XDG_DATA_HOME:-$HOME/.local/share}/praml-skills`. Individual skills are linked into:
+
+| Agent | Skill directory |
+| --- | --- |
+| Pi and Codex CLI | `~/.agents/skills` |
+| Claude Code | `~/.claude/skills` |
+
+Pi and Codex share the same discovery directory; selecting either makes the skills available to both. The installer removes its own obsolete Pi links when a shared replacement exists. For an installation using the original installer, repeat the curl command once to migrate to the current installer. Claude Code uses its own directory. Add `~/.local/bin` to PATH if needed.
+
+```bash
+praml-skills status
+praml-skills update
+praml-skills install --all
+praml-skills uninstall
+```
+
+Updates require a clean checkout on main and fast-forward history. Existing managed installations are refreshed, including newly added skills; obsolete managed links are removed. Unrelated skills are not overwritten. Uninstall removes managed links but retains the checkout. Restart agents after changes. In Baibysitter, provision a reviewed revision on the host and expose the skills read-only; do not update them from inside workers.
 
 ## Usage
 
-Make the required directories under `skills/` available to your coding agent using its native skill discovery mechanism. For Pi, configure the skill paths or install the collection through Pi's supported mechanisms. Keep shared skills separate from project-specific instructions.
+Ask for a task in natural language or explicitly select a skill. For example:
+
+| Agent | Example |
+| --- | --- |
+| Pi | `/skill:development-workflow Add pagination` |
+| Codex CLI | `$development-workflow Add pagination` |
+| Claude Code | `/development-workflow Add pagination` |
+
+Use the orchestrator for end-to-end work or individual skills for particular phases. No additional MCP server, subagent extension or hosting service is required for local workflows. Claude Code may already provide a bundled code-review skill; the personal skill takes precedence in supported versions. Check the agent's skill list if names collide. See [Pi](https://pi.dev/docs/latest/skills), [Codex](https://developers.openai.com/codex/skills) and [Claude Code](https://code.claude.com/docs/en/skills) for discovery details.
+
+### Skills
+
+| Skill | Purpose |
+| --- | --- |
+| [development-workflow](skills/development-workflow/SKILL.md) | Adaptive workflow orchestration |
+| [research](skills/research/SKILL.md) | Current behavior and source evidence |
+| [design](skills/design/SKILL.md) | Requirements, alternatives and decisions |
+| [plan](skills/plan/SKILL.md) | Verifiable implementation increments |
+| [implement](skills/implement/SKILL.md) | Authorized implementation |
+| [verify](skills/verify/SKILL.md) | Tests and verification evidence |
+| [code-review](skills/code-review/SKILL.md) | Review findings and regressions |
+| [handover](skills/handover/SKILL.md) | Resumable task context |
+| [git-workflow](skills/git-workflow/SKILL.md) | Local Git and collaboration routing |
+| [git-for-github](skills/git-for-github/SKILL.md) | GitHub collaboration |
+| [git-for-gitlab](skills/git-for-gitlab/SKILL.md) | GitLab collaboration |
+| [git-for-codeberg](skills/git-for-codeberg/SKILL.md) | Codeberg and Forgejo collaboration |
+| [show-me](skills/show-me/SKILL.md) | Focused visual explanations |
+| [visual-pr](skills/visual-pr/SKILL.md) | Visual change request descriptions |
+| [improve-agents-md](skills/improve-agents-md/SKILL.md) | Concise project instructions |
 
 ### Project configuration
 
-Declare project-specific workflow preferences in the project's `AGENTS.md`. A project may optionally designate a separate documentation repository for workflow documents and durable project knowledge.
-
-Example:
+Declare project-specific rules in AGENTS.md or the agent's equivalent project instruction file. Example (optional, human-readable settings):
 
 ```markdown
 ## Documentation
@@ -36,49 +76,15 @@ Example:
 - Local checkout: ../project-docs
 - Task documents: tasks/
 - Architecture decisions: architecture/decisions/
+
+## Git
+- Git hosting provider: GitLab
+- Integration branch: main
+- Publication: maintainer merges change requests
 ```
 
-These are human-readable instructions, not a required machine-readable configuration schema. The local checkout and directory layout are examples; use the project's actual configuration.
-
-When a documentation repository is configured, use it for the documentation assigned to it by the project, including research, plans, design decisions and handover documents as appropriate. Link related task documents from issues or change requests. Record relevant source repository revisions when useful. Follow the documentation repository's own instructions and authorized Git workflow; do not assume permission to clone, commit or push, or bypass sandbox restrictions.
-
-Without a separate documentation repository, keep durable knowledge in the project repository and task-specific notes in the issue or change request when available. Temporary artifacts may use `.agents/artifacts/` or another project-approved location. If no persistent destination is accessible, return the documents to the user or coordinator for handoff.
-
-### Git hosting configuration
-
-Optionally declare the hosting provider, target remote, integration branch and publication rules in project instructions. Issue tracking and CI may use separate services. See [git-workflow](skills/git-workflow/SKILL.md) for provider selection and capability fallback.
-
-### Workflow composition
-
-Use `development-workflow` to select and coordinate phases, or invoke `research`, `design`, `plan`, `implement`, `verify`, `code-review` and `handover` independently. Make the phase skills available alongside `development-workflow`; it loads their instructions rather than duplicating them.
-
-### Available skills
-
-- [research](skills/research/SKILL.md): Investigate existing behavior and source evidence.
-- [design](skills/design/SKILL.md): Compare alternatives and record decisions.
-- [plan](skills/plan/SKILL.md): Define verifiable implementation increments.
-- [implement](skills/implement/SKILL.md): Execute authorized changes incrementally.
-
-- [handover](skills/handover/SKILL.md): Preserve resumable task context and transfer ownership.
-
-- [verify](skills/verify/SKILL.md): Risk-based verification and reproducible evidence.
-
-- [code-review](skills/code-review/SKILL.md): Evidence-based review of software changes.
-
-- [git-for-codeberg](skills/git-for-codeberg/SKILL.md): Codeberg and Forgejo collaboration via authorized tools.
-
-- [git-for-gitlab](skills/git-for-gitlab/SKILL.md): GitLab collaboration via authorized connectors or GitLab CLI.
-
-- [git-for-github](skills/git-for-github/SKILL.md): GitHub collaboration via authorized connectors or GitHub CLI.
-
-- [git-workflow](skills/git-workflow/SKILL.md): local Git operations and provider-neutral collaboration.
-
-- [improve-agents-md](skills/improve-agents-md/SKILL.md): improve project instructions while preserving essential constraints.
-
-- [development-workflow](skills/development-workflow/SKILL.md): adaptive orchestration of standalone workflow skills.
-- [show-me](skills/show-me/SKILL.md): explain software with focused visual outlines.
-- [visual-pr](skills/visual-pr/SKILL.md): prepare concise visual change descriptions for reviewers.
+Without a separate documentation repository, keep durable knowledge in project docs and task-specific notes in issues or change requests when available. Resolve issue trackers and CI independently of Git hosting. See [documentation rules](skills/development-workflow/references/documentation.md) and [provider selection](skills/git-workflow/references/providers.md).
 
 ## License
 
-Original content is licensed under the [MIT License](LICENSE). Third-party skills retain their applicable licenses and attribution; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Original content: [MIT](LICENSE). Adapted third-party content retains its copyright and license; see [third-party notices](THIRD_PARTY_NOTICES.md).

@@ -7,3 +7,5 @@
 - License: MIT (Copyright (c) 2026 HumanLayer), reproduced in LICENSE.
 - Reviewed: root LICENSE, plugin manifest, SKILL.md and all three reference files. No bundled scripts or libraries.
 - Changes: portable tool selection, project-specific PR conventions, authorized publication, credential-free coordinator handoff, hybrid documentation, generic UI terminology and inline visual outlines. The HumanLayer-specific final-answer template and plugin manifest are not imported.
+
+- Subsequent consolidation: removed duplicated show-me reference, shortened the description template and use the standalone show-me skill when available.
