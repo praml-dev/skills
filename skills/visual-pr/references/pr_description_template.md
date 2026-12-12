@@ -1,53 +1,17 @@
-[{RELEVANT LINK}]({RELEVANT LINK})  | [{RELEVANT LINK 2}]({RELEVANT LINK 2})  | ...
+# Change description template
+
+Include relevant issue and documentation links if available.
 
 ## Why the change
 
-{Exactly one sentence explaining the problem this change solves and what becomes possible after it ships.}
+One sentence explaining the problem and what becomes possible.
 
 ## Special things to note
 
-- {List 1-3 reviewer-relevant warnings, migrations, constraints, deliberate omissions, or surprising decisions. Use "None." when there are no special considerations.}
+One to three reviewer-relevant warnings, migrations, constraints or deliberate omissions; use "None." if not applicable.
 
 ## Change outline
 
-{Use the smallest combination of the following `/show-me`-style views that explains the implementation. Prefer `diff` blocks for changes to existing shapes and complete blocks for mostly new shapes. Do not include headings for views that are not relevant.}
+Use the smallest combination of visual code shapes that explains the implementation: contracts, types, pseudocode, file trees, UI trees, call trees or data flows. Place a short explanation beside each view. Omit irrelevant categories. Prefer focused diffs for changes to existing structures.
 
-{...short-description...}
-
-```diff|sql|json|etc
-{Show changed SQL tables, important columns and relationships, and endpoint request/response contracts.}
-```
-
-{...short-description...}
-
-```typescript|python|etc
-{show new data structures that are key to the implementation}
-```
-
-{...short-description...}
-
-```diff
-{Show concise pseudocode for the changed behavior.}
-```
-
-
-{...short-description...}
-
-```diff
-{Show a shallow file tree with changed responsibilities.}
-```
-
-
-{...short-description...}
-
-```diff
-{Show changed UI component trees, important hooks or state, and package boundaries.}
-```
-
-{...short-description...}
-
-```diff
-{Show changed call trees, call stacks, control flow, or data flow.}
-```
-
-{Tell the story in the order that makes it easiest to understand. It may make sense to show files first, or it may make sense to establish a data structure, SQL table, or API contract first. All views and subheadings are optional. Use only the views that help explain the change, and name or order them based on the change rather than a fixed template. It should be written as one human would write to another. Use `diff` for a focused change to an existing shape. Show the complete target shape in a language-specific or `text` block when it is new, high-level, or clearer without diff notation.}
+Include verification evidence and additional sections when required by the project.

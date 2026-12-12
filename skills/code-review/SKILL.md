@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Review software changes, commits, local diffs, pull requests or merge requests for correctness, regressions, defensive security, compatibility and missing tests. Use independently or during RPI verification.
+description: Review software changes, commits, local diffs, pull requests or merge requests for correctness, regressions, defensive security, compatibility and missing tests. Use independently or during development-workflow verification.
 ---
 
 # Code review
