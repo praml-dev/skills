@@ -36,6 +36,7 @@ Without a separate documentation repository, keep durable knowledge in the proje
 
 ### Available skills
 
+- [rpi](skills/rpi/SKILL.md): adaptive research, design, planning, implementation and verification.
 - [show-me](skills/show-me/SKILL.md): explain software with focused visual outlines.
 - [visual-pr](skills/visual-pr/SKILL.md): prepare concise visual change descriptions for reviewers.
 
