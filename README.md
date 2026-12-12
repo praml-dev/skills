@@ -10,6 +10,16 @@ Our approach is adaptive: lightweight for small changes, structured for complex 
 
 The collection is under development. It will combine original skills with carefully reviewed and adapted upstream skills.
 
+## Installation
+
+On Linux or macOS with Bash and Git:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/praml-dev/skills/main/install.sh | bash
+```
+
+Inspect the script before executing it if desired. Installed agents are detected on PATH; select explicitly with `--pi`, `--codex`, `--claude` or `--all` after `bash -s --`. The installer uses a shared checkout under `${XDG_DATA_HOME:-$HOME/.local/share}/praml-skills` and individual skill symlinks. Existing unrelated skills are preserved. Run `praml-skills update` (or repeat the installer), `praml-skills status`, or `praml-skills uninstall` (retains checkout). Add `~/.local/bin` to PATH and restart agents after updates. Updates require a clean checkout and fast-forward history. In isolated environments install and update on the host.
+
 ## Usage
 
 Make the required directories under `skills/` available to your coding agent using its native skill discovery mechanism. For Pi, configure the skill paths or install the collection through Pi's supported mechanisms. Keep shared skills separate from project-specific instructions.
