@@ -40,6 +40,8 @@ Optionally declare the hosting provider, target remote, integration branch and p
 
 ### Available skills
 
+- [git-for-gitlab](skills/git-for-gitlab/SKILL.md): GitLab collaboration via authorized connectors or GitLab CLI.
+
 - [git-for-github](skills/git-for-github/SKILL.md): GitHub collaboration via authorized connectors or GitHub CLI.
 
 - [git-workflow](skills/git-workflow/SKILL.md): local Git operations and provider-neutral collaboration.
