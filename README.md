@@ -34,7 +34,13 @@ When a documentation repository is configured, use it for the documentation assi
 
 Without a separate documentation repository, keep durable knowledge in the project repository and task-specific notes in the issue or change request when available. Temporary artifacts may use `.agents/artifacts/` or another project-approved location. If no persistent destination is accessible, return the documents to the user or coordinator for handoff.
 
+### Git hosting configuration
+
+Optionally declare the hosting provider, target remote, integration branch and publication rules in project instructions. Issue tracking and CI may use separate services. See [git-workflow](skills/git-workflow/SKILL.md) for provider selection and capability fallback.
+
 ### Available skills
+
+- [git-workflow](skills/git-workflow/SKILL.md): local Git operations and provider-neutral collaboration.
 
 - [improve-agents-md](skills/improve-agents-md/SKILL.md): improve project instructions while preserving essential constraints.
 
