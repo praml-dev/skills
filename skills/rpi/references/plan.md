@@ -1,0 +1,2 @@
+# Plan
+Read agreed requirements, research and design. Identify affected components, dependencies, tests, migration and compatibility needs. For complex work divide into ordered, independently verifiable phases, each with a result, change outline and automated/manual checks. Prefer small end-to-end increments where practical. Record open questions and scope exclusions. Keep the plan synchronized with approved changes; a simple task needs only a concise plan.
