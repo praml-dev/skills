@@ -114,6 +114,6 @@ function expandSkill(command: string): string {
 }
 ```
 
-- Prefer inline Markdown and Mermaid for PR descriptions. Link existing artifacts only when accessible to reviewers.
+- Prefer inline Markdown for change descriptions. Use Mermaid only when the target renderer supports it; otherwise use fenced text diagrams. Link existing artifacts only when accessible to reviewers.
 
 - Place each visual next to the short text it supports. Keep only the calls, files, props, states, and boundaries needed to answer the user's current question.
