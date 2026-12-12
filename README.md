@@ -40,6 +40,8 @@ Optionally declare the hosting provider, target remote, integration branch and p
 
 ### Available skills
 
+- [git-for-codeberg](skills/git-for-codeberg/SKILL.md): Codeberg and Forgejo collaboration via authorized tools.
+
 - [git-for-gitlab](skills/git-for-gitlab/SKILL.md): GitLab collaboration via authorized connectors or GitLab CLI.
 
 - [git-for-github](skills/git-for-github/SKILL.md): GitHub collaboration via authorized connectors or GitHub CLI.
