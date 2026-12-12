@@ -1,2 +1,3 @@
 # Research
-Read the request, project instructions, relevant code, tests and documentation. Identify focused current-state questions and exact source pointers. Locate files, trace behavior and data flow, identify existing patterns and tests. Use optional specialist roles or perform the work directly. For external dependencies use authorized documentation tools and version-specific primary sources. Distinguish facts, assumptions and unresolved questions; cite paths and lines, source revisions and external links. Keep recommendations separate from current-state findings. Synthesize results and resolve contradictions against source evidence. Record findings at the depth justified by the task.
+
+Use the standalone `research` skill via native discovery or [SKILL.md](../../research/SKILL.md). This compatibility reference contains no independent phase instructions.

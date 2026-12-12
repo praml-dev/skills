@@ -1,2 +1,3 @@
 # Design
-For product uncertainty, establish problem, desired behavior, scope and success criteria (PRD). For technical uncertainty, describe system interactions, contracts, data and program structure (technical design). Combine both in a design discussion when simpler. Present material choices with options, tradeoffs and recommendation; ask one decision at a time when approval is needed. Record agreed choices, rationale and alternatives. Use concise diagrams, signatures or pseudocode where useful; use show-me when available. Do not implement unresolved fundamental decisions. Revisit affected requirements if technical choices change product behavior.
+
+Use the standalone `design` skill via native discovery or [SKILL.md](../../design/SKILL.md). This compatibility reference contains no independent phase instructions.

@@ -1,2 +1,3 @@
 # Verify
-Review the diff against requirements, scope and project conventions. Run relevant project checks and tests, including regression coverage where appropriate. Record commands and observed results; distinguish tests read, tests run, failures, skipped checks and manual checks awaiting confirmation. Fix relevant failures or report blockers explicitly. Summarize changed behavior, remaining risks and next steps. Use visual-pr for change descriptions when available; publication follows project authorization through git-workflow. Resolve remote checks independently of local test results and match them to the intended revision.
+
+Use the standalone `verify` skill via native discovery or [SKILL.md](../../verify/SKILL.md). This compatibility reference contains no independent phase instructions.

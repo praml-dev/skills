@@ -1,22 +1,27 @@
 ---
 name: rpi
-description: Research, plan, implement and verify software changes using an adaptive workflow. Use for feature development, bug fixes, refactoring, technical design, implementation planning and resuming ongoing coding tasks. Scale the process to complexity and risk.
+description: Coordinate adaptive research, design, planning, implementation and verification for software changes and resumed tasks. Select standalone workflow skills according to complexity, uncertainty, risk and explicit user requests.
 ---
 
-# Research, Plan, Implement
+# RPI orchestration
 
-Read project instructions and [documentation rules](references/documentation.md). Choose the shortest appropriate flow using [workflow](references/workflow.md). Honor explicit phase requests and existing decisions. Use git-workflow for Git operations and hosted collaboration; let it select provider skills and resolve separate issue trackers and CI services.
+Read project instructions, [adaptive workflow](references/workflow.md) and [documentation rules](references/documentation.md). Inspect existing task evidence and decisions before selecting phases. Honor phase-only requests and stop at the requested boundary.
 
-Load relevant phase instructions:
-- [Research](references/research.md)
-- [Design](references/design.md)
-- [Plan](references/plan.md)
-- [Implement](references/implement.md)
-- [Verify](references/verify.md)
+Load the current instructions of each selected skill through native skill discovery or its sibling SKILL.md:
 
-Iterate when findings invalidate assumptions. Obtain agreement on fundamental decisions before implementing them. Keep durable context in the configured documentation destination. Separate sessions and delegated agents are optional.
+- research: establish current behavior and evidence.
+- design: resolve product or technical choices.
+- plan: define implementation increments and checks.
+- implement: execute authorized changes.
+- verify: establish acceptance coverage and observed results.
+- code-review: independently review changes when required or useful.
+- handover: preserve resumable state when transferring or pausing work.
 
-When delegation is useful, use these portable role instructions with available authorized tools, or perform the role directly:
+Pass relevant requirements, decisions, source revisions and artifacts between phases. Reuse valid evidence rather than repeating completed work. If a required skill is unavailable, report the limitation and follow project instructions for that phase; do not pretend it was loaded. Separate sessions and delegation are optional.
+
+Return to the appropriate earlier phase when new evidence invalidates assumptions. Obtain agreement on fundamental decisions before affected implementation. Use git-workflow for Git and hosted collaboration, and visual-pr for change descriptions when appropriate.
+
+Optional role guidance for bounded delegation:
 - [Locator](references/subagents/codebase-locator.md)
 - [Analyzer](references/subagents/codebase-analyzer.md)
 - [Pattern finder](references/subagents/codebase-pattern-finder.md)
