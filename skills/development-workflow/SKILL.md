@@ -9,13 +9,13 @@ Read project instructions, [adaptive workflow](references/workflow.md) and [docu
 
 Load the current instructions of each selected skill through native skill discovery or its sibling SKILL.md:
 
-- research: establish current behavior and evidence.
-- design: resolve product or technical choices.
-- plan: define implementation increments and checks.
-- implement: execute authorized changes.
-- verify: establish acceptance coverage and observed results.
-- code-review: independently review changes when required or useful.
-- handover: preserve resumable state when transferring or pausing work.
+- [research](../research/SKILL.md): establish current behavior and evidence.
+- [design](../design/SKILL.md): resolve product or technical choices.
+- [plan](../plan/SKILL.md): define implementation increments and checks.
+- [implement](../implement/SKILL.md): execute authorized changes.
+- [verify](../verify/SKILL.md): establish acceptance coverage and observed results.
+- [code-review](../code-review/SKILL.md): independently review changes when required or useful.
+- [handover](../handover/SKILL.md): preserve resumable state when transferring or pausing work.
 
 Pass relevant requirements, decisions, source revisions and artifacts between phases. Reuse valid evidence rather than repeating completed work. If a required skill is unavailable, report the limitation and follow project instructions for that phase; do not pretend it was loaded. Separate sessions and delegation are optional.
 
