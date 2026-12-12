@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.svg" alt="Praml Dev Skills" width="200">
+</p>
+
 # Praml Dev Skills
 
 A shared collection of reusable skills for AI coding agents. This repository aims to provide consistent, agent-independent workflows for researching, planning, implementing, reviewing and verifying software changes across projects.
