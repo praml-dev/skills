@@ -40,9 +40,9 @@ Ask for a task in natural language or explicitly select a skill. For example:
 
 | Agent | Example |
 | --- | --- |
-| Pi | `/skill:development-workflow Add pagination` |
-| Codex CLI | `$development-workflow Add pagination` |
-| Claude Code | `/development-workflow Add pagination` |
+| Pi | `/skill:develop Add pagination` |
+| Codex CLI | `$develop Add pagination` |
+| Claude Code | `/develop Add pagination` |
 
 Use the orchestrator for end-to-end work or individual skills for particular phases. No additional MCP server, subagent extension or hosting service is required for local workflows. Claude Code may already provide a bundled code-review skill; the personal skill takes precedence in supported versions. Check the agent's skill list if names collide. See [Pi](https://pi.dev/docs/latest/skills), [Codex](https://developers.openai.com/codex/skills) and [Claude Code](https://code.claude.com/docs/en/skills) for discovery details.
 
@@ -50,7 +50,7 @@ Use the orchestrator for end-to-end work or individual skills for particular pha
 
 | Skill | Purpose |
 | --- | --- |
-| [development-workflow](skills/development-workflow/SKILL.md) | Adaptive workflow orchestration |
+| [develop](skills/develop/SKILL.md) | Adaptive workflow orchestration |
 | [research](skills/research/SKILL.md) | Current behavior and source evidence |
 | [design](skills/design/SKILL.md) | Requirements, alternatives and decisions |
 | [plan](skills/plan/SKILL.md) | Verifiable implementation increments |
@@ -83,7 +83,7 @@ Declare project-specific rules in AGENTS.md or the agent's equivalent project in
 - Publication: maintainer merges change requests
 ```
 
-Without a separate documentation repository, keep durable knowledge in project docs and task-specific notes in issues or change requests when available. Resolve issue trackers and CI independently of Git hosting. See [documentation rules](skills/development-workflow/references/documentation.md) and [provider selection](skills/git-workflow/references/providers.md).
+Without a separate documentation repository, keep durable knowledge in project docs and task-specific notes in issues or change requests when available. Resolve issue trackers and CI independently of Git hosting. See [documentation rules](skills/develop/references/documentation.md) and [provider selection](skills/git-workflow/references/providers.md).
 
 ## License
 

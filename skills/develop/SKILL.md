@@ -1,5 +1,5 @@
 ---
-name: development-workflow
+name: develop
 description: Coordinate adaptive research, design, planning, implementation and verification for software changes and resumed tasks. Use for end-to-end development, not a phase-only request.
 ---
 
