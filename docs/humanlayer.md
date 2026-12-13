@@ -4,7 +4,7 @@ Upstream: [humanlayer/skills](https://github.com/humanlayer/skills), reviewed co
 
 | HumanLayer skill | Praml Dev counterpart | Difference |
 | --- | --- | --- |
-| rpi | development-workflow, research, design, plan, implement | Adaptive orchestration; independent phases, optional sessions/delegation, flexible documentation instead of prescribed local artifacts and templates |
+| rpi | develop, research, design, plan, implement | Adaptive orchestration; independent phases, optional sessions/delegation, flexible documentation instead of prescribed local artifacts and templates |
 | show-me | show-me | Visual explanations retained; portable rendering and headless HTML |
 | visual-pr | visual-pr | Visual reviewer descriptions retained; hosting-neutral, authorized publication, no fixed task directories |
 | improve-claude-md | improve-agents-md | Portable Markdown conditions, preserved mandatory constraints, project instruction scope |

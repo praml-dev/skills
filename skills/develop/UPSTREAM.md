@@ -9,3 +9,4 @@
 - Subsequent refactoring: phase guidance extracted into standalone research, design, plan and implement skills with their own MIT notices; verification delegated to the standalone verify skill. Adaptive workflow remained here; optional role guidance was subsequently consolidated into the standalone phase skills.
 
 - Consolidation: adaptive flow now lives in SKILL.md; optional research and implementation roles moved into the corresponding standalone skills.
+- Renamed the orchestrator to develop; historical upstream paths remain unchanged.
