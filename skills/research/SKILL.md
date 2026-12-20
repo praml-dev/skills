@@ -14,4 +14,4 @@ Read project instructions, the request and existing task evidence. Define focuse
 
 Check findings against source, reconcile contradictions and answer each question. Distinguish facts, assumptions, open questions and recommendations; cite paths, lines, revisions and external links. Update existing findings in place when resuming an investigation. Do not implement changes during research.
 
-Follow project instructions for documentation. Use the configured documentation repository if assigned, otherwise project docs for durable knowledge and issue/change request notes for task context when available. If installed, consult the shared [documentation rules](../develop/references/documentation.md). Return a handoff if writing is unavailable; use git-workflow for authorized publication.
+Follow the shared [documentation rules](../develop/references/documentation.md) to record results in the task and linked concepts.
