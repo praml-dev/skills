@@ -32,7 +32,13 @@ praml-skills install --all
 praml-skills uninstall
 ```
 
-Updates require a clean checkout on main and fast-forward history. Existing managed installations are refreshed, including newly added skills; obsolete managed links are removed. Unrelated skills are not overwritten. Uninstall removes managed links but retains the checkout. Restart agents after changes. In Baibysitter, provision a reviewed revision on the host and expose the skills read-only; do not update them from inside workers.
+Updates require a clean checkout on main and fast-forward history. Existing managed installations are refreshed, including newly added skills; obsolete managed skill links are removed. Unrelated files and links are not overwritten. Uninstall removes managed links but retains the checkout. Restart agents after changes. In Baibysitter, provision a reviewed revision on the host and expose the skills read-only; do not update them from inside workers.
+
+### Pi terminal titles
+
+Pi installs also link the [task title extension](extensions/praml-task-title.ts) into `${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}/extensions`. This applies to auto-detected Pi, `--pi`, and `--all`, not Codex-only or Claude-only installs. For an existing shared skills installation, run `praml-skills update` and then `praml-skills install --pi` once to add the extension.
+
+In the Pi TUI, `/skill:code-review #123` shows `Code Review #123`, and `/skill:implement #123` shows `Impl: #123`. Short requests starting with a known action, like `Review #123` or `Implement #123`, work too. The title stays when Pi stops working, including after cancellation, and is restored when you resume the session. Use `/task-title Impl: Login` to set a custom title. Automatic titles use only the action and optional issue/PR reference, not the full prompt.
 
 ## Usage
 
