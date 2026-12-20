@@ -2,9 +2,9 @@
 type: Task
 title: Debian and Ubuntu installer
 description: Capture an installer development request.
-x-praml-id: "0042"
-x-praml-state: captured
-x-praml-repositories:
+x-taskid: "0042"
+x-taskstate: captured
+x-taskrepositories:
   - repository: /repositories/installer.md
 ---
 

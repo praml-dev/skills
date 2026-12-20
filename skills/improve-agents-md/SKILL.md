@@ -9,7 +9,7 @@ Inspect the target instructions, relevant ancestor and nested instruction files,
 
 ## Organize by relevance
 
-Keep foundational context concise: project identity, important directories, stack, mandatory constraints and documentation settings. Preserve all existing commands and their prerequisites unless the user approves removing obsolete ones. Flag unverified commands rather than inventing replacements.
+Keep foundational context concise: project identity, important directories, stack, mandatory constraints and a reference to the project documentation root. Preserve all existing commands and their prerequisites unless the user approves removing obsolete ones. Flag unverified commands rather than inventing replacements.
 
 Use ordinary Markdown headings and explicit narrow conditions for domain guidance. For example:
 
@@ -20,7 +20,7 @@ Avoid host-specific XML tags or assumptions about instruction weighting. Group r
 
 ## Reduce noise without losing policy
 
-Remove redundant prose and replace long examples with verified source paths. Prefer existing enforced tooling for mechanical style rules, but do not delete explicit requirements merely because they could be automated. Preserve security, authorization, licensing, data handling, compatibility, release and workflow constraints. Keep project-specific documentation repository configuration intact.
+Remove redundant prose and replace long examples with verified source paths. Prefer existing enforced tooling for mechanical style rules, but do not delete explicit requirements merely because they could be automated. Preserve security, authorization, licensing, data handling, compatibility, release and workflow constraints. Reference the canonical [project and repository records](../develop/references/okf-project.md) rather than repeating their metadata in instructions.
 
 Separate durable project guidance from temporary task notes. Use scoped nested instructions or referenced documentation for substantial domain-specific detail only when the target agent supports that discovery mechanism; otherwise retain essential guidance inline. Do not introduce mandatory external dependencies.
 

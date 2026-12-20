@@ -11,4 +11,4 @@ When delegating, provide the assigned phase, requirements and decision documents
 
 Use verify after meaningful increments. Record actual progress, failures and pending manual checks; never mark unconfirmed checks complete. Stop for unresolved fundamental design changes or mandatory review gates. Follow git-workflow for authorized commits and publication.
 
-Follow project instructions for documentation. Use the configured documentation repository if assigned, otherwise project docs for durable knowledge and issue/change request notes for task context when available. If installed, consult the shared [documentation rules](../develop/references/documentation.md). Return a handoff if writing is unavailable.
+Follow the shared [documentation rules](../develop/references/documentation.md) to record results in the task and linked concepts.

@@ -13,6 +13,6 @@ Read project instructions, acceptance criteria, agreed scope and the current dif
 4. Inspect actual exit status, output and test results. Distinguish failures caused by the change from established baseline failures only when supported by evidence. Do not hide flaky results behind successful retries.
 5. If fixes are within scope, correct defects and rerun affected checks. Otherwise report findings and blockers without modifying code.
 6. Resolve remote checks through git-workflow and the appropriate provider or independent CI capability. Match results to the intended revision and integration context. Never substitute remote status for unperformed local checks.
-7. Report acceptance coverage, commands, outcomes, remaining risks and required manual checks. Store durable evidence in the configured documentation destination when appropriate; delegate publication or return a handoff.
+7. Report acceptance coverage, commands, outcomes, remaining risks and required manual checks. Record durable evidence and task progress under the [documentation rules](../develop/references/documentation.md).
 
 Never claim successful verification from inspection alone. A passing build is not proof that all acceptance criteria are met.

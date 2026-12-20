@@ -23,7 +23,7 @@ One checkout lives in `${XDG_DATA_HOME:-$HOME/.local/share}/praml-skills`. Indiv
 | Pi and Codex CLI | `~/.agents/skills` |
 | Claude Code | `~/.claude/skills` |
 
-Pi and Codex share the same discovery directory; selecting either makes the skills available to both. The installer removes its own obsolete Pi links when a shared replacement exists. For an installation using the original installer, repeat the curl command once to migrate to the current installer. Claude Code uses its own directory. Add `~/.local/bin` to PATH if needed.
+Pi and Codex share the same discovery directory; selecting either makes the skills available to both. Claude Code uses its own directory. Add `~/.local/bin` to PATH if needed.
 
 ```bash
 praml-skills status
@@ -60,6 +60,7 @@ Use the orchestrator for end-to-end work or individual skills for particular pha
 | [handover](skills/handover/SKILL.md) | Resumable task context |
 | [retro](skills/retro/SKILL.md) | Evidence-based improvement after a task or session |
 | [doctor](skills/doctor/SKILL.md) | Project diagnostics and authorized repairs |
+| [project-gc](skills/project-gc/SKILL.md) | Remove redundant and obsolete project artifacts |
 | [git-workflow](skills/git-workflow/SKILL.md) | Local Git and collaboration routing |
 | [git-for-github](skills/git-for-github/SKILL.md) | GitHub collaboration |
 | [git-for-gitlab](skills/git-for-gitlab/SKILL.md) | GitLab collaboration |
@@ -68,31 +69,31 @@ Use the orchestrator for end-to-end work or individual skills for particular pha
 | [visual-pr](skills/visual-pr/SKILL.md) | Visual change request descriptions |
 | [improve-agents-md](skills/improve-agents-md/SKILL.md) | Concise project instructions |
 
-Use `doctor` to inspect a project before starting work or to repair identified deficiencies when requested. Use `retro` after a task or session to learn from actual outcomes and propose improvements for future work. Both default to reporting; explicitly request repairs to authorize changes.
+Use `doctor` to inspect readiness and diagnose deficiencies, `retro` to learn from actual outcomes, and `project-gc` to eliminate obsolete or redundant artifacts. Cleanup within the task's scope is part of `develop`; request a project-wide GC when needed. Standalone diagnostics, retrospectives and broader cleanup default to reporting unless changes are authorized.
 
-### Project configuration
+### Project documentation
 
-Declare project-specific rules in AGENTS.md or the agent's equivalent project instruction file. Example (optional, human-readable settings):
+Use the [OKF 0.3 project profile](skills/develop/references/okf-project.md) for durable project and task records, either in a dedicated project repository or within a source repository. See the [example bundle](skills/develop/references/okf-example/index.md).
 
-```markdown
-## Documentation
-- Documentation repository: https://git.example.org/team/project-docs.git
-- Local checkout: ../project-docs
-- Task documents: tasks/
-- Documentation branch: main
-- Architecture decisions: architecture/decisions/
-
-## Git
-- Git hosting provider: GitLab
-- Integration branch: main
-- Publication: maintainer merges change requests
+```text
+project/
+├── index.md
+├── AGENTS.md
+├── project.md
+├── repositories/
+│   └── application.md
+└── tasks/
+    └── 0042-debian-ubuntu-installer/
+        └── task.md
 ```
 
-Each new task in a configured task directory has its own directory named with a mandatory four-digit ID prefix, for example `tasks/0042-debian-ubuntu-installer/`. Concurrent allocations are reconciled without overwriting existing tasks: the first allocation in shared history keeps its ID; the other task takes the next free number or a suffix such as `0042b`. See [task numbering](skills/develop/references/task-numbering.md).
+- **AGENTS.md:** project-specific instructions and repository access/publication rules; source repositories may point to the project documentation root.
+- **project.md and repositories/:** project identity, repository discovery, roles and shared branches.
+- **tasks/:** numbered task directories, each with a canonical task.md. Short OKF extension fields such as `x-taskid` and `x-taskstate` identify the task and its workflow state. Additional documents are optional.
 
-For new dedicated project documentation repositories, prefer the [Praml project profile for OKF 0.3](skills/develop/references/okf-project.md). It uses Markdown concepts for project identity, repository discovery, numbered tasks, and durable evidence. Each task has one `task.md` with a separate workflow state; additional concept documents are optional. See the [example bundle](skills/develop/references/okf-example/index.md). Ask `doctor` to initialize or inspect the profile. Existing documentation formats remain supported; migration requires an explicit request.
+Concurrent allocations are reconciled without overwriting existing tasks: the first allocation in shared history keeps its ID; the other task takes the next free number or a suffix such as `0042b`. See [task numbering](skills/develop/references/task-numbering.md).
 
-Without a separate documentation repository, keep durable knowledge in project docs and task-specific notes in issues or change requests when available. Resolve issue trackers and CI independently of Git hosting. See [documentation rules](skills/develop/references/documentation.md) and [provider selection](skills/git-workflow/references/providers.md).
+Use doctor to initialize, inspect or repair project documentation. Keep external issues and change requests linked to task records rather than duplicating them. Resolve issue trackers and CI independently of Git hosting. See [documentation rules](skills/develop/references/documentation.md) and [provider selection](skills/git-workflow/references/providers.md).
 
 ## License
 

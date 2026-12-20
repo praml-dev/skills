@@ -2,8 +2,8 @@
 type: Repository
 title: Installer
 resource: https://git.example.org/team/installer.git
-x-praml-role: own
-x-praml-integration-branch: main
+x-repositoryrole: own
+x-integrationbranch: main
 ---
 
 # Installer

@@ -2,8 +2,8 @@
 type: Repository
 title: Reference library
 resource: https://git.example.org/team/reference-library.git
-x-praml-role: reference
-x-praml-reference-ref: main
+x-repositoryrole: reference
+x-referenceref: main
 ---
 
 # Reference library

@@ -1,6 +1,6 @@
 ---
 okf_version: "0.3"
-x-praml-profile: "1"
+x-projectprofile: "1"
 title: Example development project
 description: Illustrative Praml project profile bundle with fictional repository URLs.
 ---

@@ -2,9 +2,9 @@
 
 Maintain portable English Agent Skills for Pi, Codex CLI and Claude Code.
 
-- Use matching directory names and skill frontmatter containing name and description. Keep instructions concise; load references only when needed. Avoid duplicated guidance, compatibility stubs and mandatory agent-specific tools.
+- Use matching directory names and skill frontmatter containing name and description. Keep instructions concise; load references only when needed. Regularly remove superseded or duplicated documentation, obsolete artifacts and unnecessary compatibility stubs; avoid mandatory agent-specific tools.
 - Keep provider-specific commands in provider skills; use git-workflow for Git and hosted collaboration. Resolve issue trackers and CI separately.
-- Honor optional project documentation repositories and the [documentation policy](skills/develop/references/documentation.md) in all workflow skills.
+- Use the shared project and task [documentation policy](skills/develop/references/documentation.md) in all workflow skills.
 - Preserve authorization and sandbox boundaries; support coordinator handoff. Installation and updates belong to the user or host, not agents inside isolated workers.
 
 ## Third-party content
