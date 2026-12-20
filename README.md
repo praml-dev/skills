@@ -38,7 +38,7 @@ Updates require a clean checkout on main and fast-forward history. Existing mana
 
 Pi installs also link the [task title extension](extensions/praml-task-title.ts) into `${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}/extensions`. This applies to auto-detected Pi, `--pi`, and `--all`, not Codex-only or Claude-only installs. For an existing shared skills installation, run `praml-skills update` and then `praml-skills install --pi` once to add the extension.
 
-In the Pi TUI, `/skill:code-review #123` shows `Code Review #123`, and `/skill:implement #123` shows `Impl: #123`. Short requests starting with a known action, like `Review #123` or `Implement #123`, work too. The title stays when Pi stops working, including after cancellation, and is restored when you resume the session. Use `/task-title Impl: Login` to set a custom title. Automatic titles use only the action and optional issue/PR reference, not the full prompt.
+In the Pi TUI, `/skill:code-review #123` shows `Code Review #123`, and `/skill:implement #123` shows `Impl: #123`. Short requests starting with a known action, like `Review #123` or `Implement #123`, work too. After the prompt finishes, the title is updated with a concise, model-generated summary of the task. This uses the currently selected model for an additional short request and sends it the submitted prompt; if the request fails, the initial inferred title remains. Titles are limited to 40 Unicode characters, stay when Pi stops working, including after cancellation, and are restored when you resume the session. Use `/task-title Impl: Login` to set a custom title. Automatic titles use the submitted prompt to generate a summary rather than relying only on the action and optional issue/PR reference.
 
 ## Usage
 
