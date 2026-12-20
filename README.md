@@ -79,6 +79,7 @@ Declare project-specific rules in AGENTS.md or the agent's equivalent project in
 - Documentation repository: https://git.example.org/team/project-docs.git
 - Local checkout: ../project-docs
 - Task documents: tasks/
+- Documentation branch: main
 - Architecture decisions: architecture/decisions/
 
 ## Git
@@ -86,6 +87,8 @@ Declare project-specific rules in AGENTS.md or the agent's equivalent project in
 - Integration branch: main
 - Publication: maintainer merges change requests
 ```
+
+Each new task in a configured task directory has its own directory named with a mandatory four-digit ID prefix, for example `tasks/0042-debian-ubuntu-installer/`. Concurrent allocations are reconciled without overwriting existing tasks: the first allocation in shared history keeps its ID; the other task takes the next free number or a suffix such as `0042b`. See [task numbering](skills/develop/references/task-numbering.md).
 
 Without a separate documentation repository, keep durable knowledge in project docs and task-specific notes in issues or change requests when available. Resolve issue trackers and CI independently of Git hosting. See [documentation rules](skills/develop/references/documentation.md) and [provider selection](skills/git-workflow/references/providers.md).
 

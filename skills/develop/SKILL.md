@@ -5,7 +5,7 @@ description: Coordinate adaptive research, design, planning, implementation and 
 
 # Development workflow
 
-Read project instructions and [documentation rules](references/documentation.md). Inspect existing evidence and decisions. Choose the shortest flow that provides sufficient review and verification:
+Read project instructions and [documentation rules](references/documentation.md). Inspect existing evidence and decisions. If creating or resuming a task in a configured task directory, resolve its identity and check [task numbering](references/task-numbering.md). Choose the shortest flow that provides sufficient review and verification:
 
 - Small, clear, reversible changes: inspect, briefly plan, implement and verify.
 - Normal changes: research current behavior, plan, implement and verify.
