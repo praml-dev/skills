@@ -15,14 +15,14 @@ grep -Fq '**Open**' "$skill"
 grep -Fq '**Cancelled**' "$skill"
 grep -Fq '**Done**' "$skill"
 grep -Fq '# Tasks at a glance' "$skill"
-grep -Fq 'Display `✓` for merged, `↗` for open and not merged, `×` for closed without merge, and `?` when the state cannot be verified.' "$skill"
+grep -Fq 'Display `✅` for merged, `🔍` for open and not merged, `❌` for closed without merge, and `❓` when the state cannot be verified.' "$skill"
 grep -Fq 'A closed PR is not necessarily merged.' "$skill"
 grep -Fq 'Include a short English legend in the overview so the symbols are clear.' "$skill"
-grep -Fq 'GET https://api.github.com/repos/<owner>/<repo>/pulls/<number>` returns a `merged` boolean' "$skill"
-grep -Fq 'query=%24.merged' "$skill"
-grep -Fq 'https%3A%2F%2Fapi.github.com%2Frepos%2F<owner>%2F<repo>%2Fpulls%2F<number>' "$skill"
-grep -Fq '[#35](<PR URL>) ✓ [![merged status](<badge URL>)](<PR URL>)' "$skill"
-grep -Fq 'Do not use this unauthenticated badge for private repositories' "$skill"
+grep -Fq 'Do not add image badges; use only the UTF-8 status symbols and PR links.' "$skill"
+if grep -Eq 'Shields\.io|badge URL|\[!\[' "$skill"; then
+  echo 'at-a-glance skill must not specify image badges' >&2
+  exit 1
+fi
 ! grep -Fq 'cacheSeconds=' "$skill"
 ! grep -Eq 'Aufträge|Erledigt|Abgebrochen|Keine\.' "$skill"
 test ! -e "$src/skills/at-a-glance/scripts/ever-done.py"
