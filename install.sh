@@ -3,8 +3,22 @@ set -euo pipefail
 
 fail() { echo "$*" >&2; exit 1; }
 
+points_to() {
+    [[ -L "$1" && $(readlink "$1") == "$2" ]]
+}
+
 managed() {
-    [[ -L "$1" && $(readlink "$1") == "$root/skills/${1##*/}" ]]
+    points_to "$1" "$root/skills/${1##*/}"
+}
+
+register_link() {
+    local src=$1 link=$2
+    if points_to "$link" "$src"; then return 0; fi
+    if [[ -e "$link" || -L "$link" ]]; then
+        echo "Skipping existing $link" >&2
+    else
+        ln -s "$src" "$link"
+    fi
 }
 
 has_managed() {
@@ -25,33 +39,31 @@ register() {
     done
     for src in "$root"/skills/*; do
         [[ -f "$src/SKILL.md" ]] || continue
-        link="$dest/${src##*/}"
-        if managed "$link"; then continue; fi
-        if [[ -e "$link" || -L "$link" ]]; then
-            echo "Skipping existing $link" >&2
-        else
-            ln -s "$src" "$link"
-        fi
+        register_link "$src" "$dest/${src##*/}"
     done
 }
 
 main() {
-    local action=install shared=false claude=false explicit=false link dest
+    local action=install shared=false pi=false claude=false explicit=false link dest
     root="${XDG_DATA_HOME:-$HOME/.local/share}/praml-skills"
     bin="$HOME/.local/bin"
     local url=https://github.com/praml-dev/skills.git
     local common="$HOME/.agents/skills"
-    local legacy_pi="${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}/skills"
+    local pi_dir="${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}"
+    local legacy_pi="$pi_dir/skills"
     local claude_dir="$HOME/.claude/skills"
+    local title_src="$root/extensions/praml-task-title.ts"
+    local title_link="$pi_dir/extensions/${title_src##*/}"
 
     case "${1:-}" in
         install|update|status|uninstall) action=$1; shift ;;
     esac
     while (($#)); do
         case "$1" in
-            --pi|--codex) shared=true; explicit=true ;;
+            --pi) shared=true; pi=true; explicit=true ;;
+            --codex) shared=true; explicit=true ;;
             --claude) claude=true; explicit=true ;;
-            --all) shared=true; claude=true; explicit=true ;;
+            --all) shared=true; pi=true; claude=true; explicit=true ;;
             -h|--help)
                 echo "Usage: praml-skills [install|update|status|uninstall] [--pi|--codex|--claude|--all]"
                 return 0 ;;
@@ -65,7 +77,8 @@ main() {
                 if managed "$link"; then rm -- "$link"; fi
             done
         done
-        if [[ -L "$bin/praml-skills" && $(readlink "$bin/praml-skills") == "$root/install.sh" ]]; then
+        if points_to "$title_link" "$title_src"; then rm -- "$title_link"; fi
+        if points_to "$bin/praml-skills" "$root/install.sh"; then
             rm -- "$bin/praml-skills"
         fi
         echo "Managed links removed; checkout retained at $root."
@@ -78,15 +91,18 @@ main() {
         for dest in "$common" "$legacy_pi" "$claude_dir"; do
             if has_managed "$dest"; then echo "Registered: $dest"; fi
         done
+        if points_to "$title_link" "$title_src"; then echo "Registered: $title_link"; fi
         return 0
     fi
 
     # Keep previously registered targets, including explicit installs made
     # when an agent was not yet on PATH.
-    if has_managed "$common" || has_managed "$legacy_pi"; then shared=true; fi
+    if points_to "$title_link" "$title_src" || has_managed "$legacy_pi"; then pi=true; fi
+    if $pi || has_managed "$common"; then shared=true; fi
     if has_managed "$claude_dir"; then claude=true; fi
     if ! $explicit && [[ $action == install || ( $shared == false && $claude == false ) ]]; then
-        if command -v pi >/dev/null || command -v codex >/dev/null; then shared=true; fi
+        if command -v pi >/dev/null; then pi=true; shared=true; fi
+        if command -v codex >/dev/null; then shared=true; fi
         if command -v claude >/dev/null; then claude=true; fi
     fi
     if ! $shared && ! $claude; then
@@ -126,9 +142,13 @@ main() {
         fi
     fi
     if $claude; then register "$claude_dir"; fi
+    if $pi && [[ -f "$title_src" ]]; then
+        mkdir -p "$pi_dir/extensions"
+        register_link "$title_src" "$title_link"
+    fi
     mkdir -p "$bin"
     if [[ ! -L "$bin/praml-skills" ]]; then ln -s "$root/install.sh" "$bin/praml-skills"; fi
-    echo "Skills installed. CLI: $bin/praml-skills (ensure $bin is on PATH). Restart agents to rediscover skills."
+    echo "Skills installed. CLI: $bin/praml-skills (ensure $bin is on PATH). Restart agents to rediscover skills and extensions."
 }
 
 # Parse the complete function before updating the checkout containing this script.
