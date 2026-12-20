@@ -27,6 +27,6 @@ Respect phase-only requests and authorization boundaries. Carry requirements, de
 
 Within authorized changes, clean up superseded artifacts and code at meaningful checkpoints. Perform a proportional GC before final verification; do not broaden the task to unrelated cleanup. Reuse valid incremental and GC verification evidence for the final candidate rather than rerunning unchanged checks. Use doctor for readiness and retro for recurring friction; neither is a mandatory phase.
 
-Use git-workflow for Git and hosted collaboration; use visual-pr for change descriptions when appropriate. If a skill is unavailable, state the limitation and follow project instructions without claiming it was loaded.
+Use git-workflow for Git and hosted collaboration; use visual-pr for change descriptions when appropriate. When a PR/MR is confirmed merged, close out by removing its clean task worktrees under git-workflow's cleanup policy; do not leave routine cleanup for a later session. Keep open, dirty, uncertain and primary checkouts, and report why. If a skill is unavailable, state the limitation and follow project instructions without claiming it was loaded.
 
 Update the canonical task according to the documentation rules. Report completed scope, verification, blockers and next steps.
