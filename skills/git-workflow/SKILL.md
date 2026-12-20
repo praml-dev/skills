@@ -13,6 +13,8 @@ For project task records, apply [task numbering](../develop/references/task-numb
 
 Follow project-specific branch, commit, review and merge policies. Keep coherent changes together. Do not publish, merge, rewrite shared history or delete work without appropriate authorization. Respect sandbox and credential boundaries.
 
+When the operator continues or clarifies a request within the same topic and scope, treat that as authorization to proceed; do not repeatedly ask whether another agent is working on it. Ask about handoff or coordination only when the operator explicitly indicates an existing handoff, the requested change conflicts with known concurrent work, or a genuine scope decision is needed. A related branch, worktree, pull/merge request or ongoing discussion alone is not evidence that the task was handed off.
+
 ## Deliver changes
 
 For code changes intended for integration, default to updating the open PR/MR for the same task or opening one against the project's integration branch. This applies to standalone implementation and cleanup as well as end-to-end development. Do not routinely ask whether to stop at a local commit. Honor explicit local-only requests and project or coordinator constraints. Read-only investigations and temporary diagnostic edits do not need a PR/MR.
