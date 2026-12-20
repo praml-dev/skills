@@ -1,0 +1,13 @@
+# Project diagnostic checklist
+
+Check only relevant areas. Prefer evidence from files, source, build metadata and existing commands; note where access prevents confirmation.
+
+- **Agent instructions:** Locate the effective AGENTS.md or equivalent and applicable scoped instructions. Check for missing guidance needed to work safely, conflicting rules, stale paths or commands, incorrect project identity, and duplicated or outdated instructions. Identify missing essential information from the observed project, not from a fixed template.
+- **Project layout:** Check that source, tests, configuration and generated artifacts are discoverable and their ownership is clear. Identify misleading directory names, unresolved links, abandoned files or duplicate configuration only where there is evidence of a concrete problem. Respect existing language and framework conventions.
+- **Documentation:** Compare setup and development instructions with build metadata and representative code. Check referenced files, configuration, prerequisites, task documentation destinations and relevant architecture decisions. Distinguish inaccessible documentation from absent documentation.
+- **Development environment:** Identify supported toolchain versions, dependency and lockfile conventions where applicable, required services, environment configuration and reproducible setup instructions. Look for unexplained assumptions and missing prerequisites; never inspect or disclose secret values.
+- **Build and quality checks:** Discover supported build, test, lint, formatting and other validation commands. Check whether relevant checks exist and whether documented commands and CI configuration agree. If execution is authorized and appropriate, use verify. Distinguish no checks, checks not run, failing checks and checks that are not applicable.
+- **Git and collaboration:** Check repository identity, relevant branch and remotes, worktree state, checkout limitations, documented integration and publication policies, issue tracker and CI configuration. Use git-workflow; do not infer remote access, modify remotes or classify deliberate local-only workflows as defective.
+- **Continuity and isolation:** Check where task progress, decisions and verification evidence are stored, whether a successor can resume meaningful work, and whether documented agent prerequisites respect sandbox, credential and publication boundaries. Avoid exposing private configuration or assuming an external coordinator exists.
+
+Report findings according to their practical impact: blockers prevent intended work, defects are evidenced inconsistencies or failures, and improvements reduce risk or friction. A clean report is limited to the inspected scope; it is not proof of correctness or security.

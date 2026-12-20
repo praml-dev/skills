@@ -58,6 +58,8 @@ Use the orchestrator for end-to-end work or individual skills for particular pha
 | [verify](skills/verify/SKILL.md) | Tests and verification evidence |
 | [code-review](skills/code-review/SKILL.md) | Review findings and regressions |
 | [handover](skills/handover/SKILL.md) | Resumable task context |
+| [retro](skills/retro/SKILL.md) | Evidence-based improvement after a task or session |
+| [doctor](skills/doctor/SKILL.md) | Project diagnostics and authorized repairs |
 | [git-workflow](skills/git-workflow/SKILL.md) | Local Git and collaboration routing |
 | [git-for-github](skills/git-for-github/SKILL.md) | GitHub collaboration |
 | [git-for-gitlab](skills/git-for-gitlab/SKILL.md) | GitLab collaboration |
@@ -65,6 +67,8 @@ Use the orchestrator for end-to-end work or individual skills for particular pha
 | [show-me](skills/show-me/SKILL.md) | Focused visual explanations |
 | [visual-pr](skills/visual-pr/SKILL.md) | Visual change request descriptions |
 | [improve-agents-md](skills/improve-agents-md/SKILL.md) | Concise project instructions |
+
+Use `doctor` to inspect a project before starting work or to repair identified deficiencies when requested. Use `retro` after a task or session to learn from actual outcomes and propose improvements for future work. Both default to reporting; explicitly request repairs to authorize changes.
 
 ### Project configuration
 

@@ -21,6 +21,8 @@ Load the current instructions of selected skills via native discovery or their s
 - [code-review](../code-review/SKILL.md): independent review when required or useful.
 - [handover](../handover/SKILL.md): resumable state when transferring or pausing.
 
+Use doctor when project readiness or inconsistent guidance needs a focused diagnosis; use retro after significant work when requested or when a retrospective would help identify recurring friction. Neither is a mandatory phase.
+
 Respect phase-only requests. Pass requirements, decisions, revisions and artifacts between phases. Reuse valid evidence; return to earlier phases when assumptions fail. Obtain agreement on fundamental decisions before implementing affected work. Escalate as uncertainty or risk increases. Separate sessions and delegation are optional.
 
 If a selected skill is unavailable, state the limitation and follow project instructions without claiming it was loaded. Use git-workflow for Git and hosted collaboration; use visual-pr for change descriptions when appropriate.
