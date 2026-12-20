@@ -9,6 +9,6 @@ Inspect project instructions, actual working tree and relevant task documents. F
 
 When delegating, provide the assigned phase, requirements and decision documents; require changed paths, verification evidence and blockers. Review the result rather than assuming success.
 
-Use verify after meaningful increments. Stop for unresolved fundamental design changes or mandatory review gates. Follow git-workflow for authorized commits and publication.
+Use verify after meaningful increments. Stop for unresolved fundamental design changes or mandatory review gates. For standalone changes, follow [git-workflow](../git-workflow/SKILL.md#deliver-changes) for delivery. When working within a larger task, leave delivery to the coordinating workflow.
 
 Follow the shared [documentation rules](../develop/references/documentation.md) to record results in the task and linked concepts.
