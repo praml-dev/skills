@@ -56,7 +56,7 @@ Use the orchestrator for end-to-end work or individual skills for particular pha
 
 | Skill | Purpose |
 | --- | --- |
-| [at-a-glance](skills/at-a-glance/SKILL.md) | Refresh the checked-in task checklist in the Praml Dev project registry, also from a registered source checkout |
+| [at-a-glance](skills/at-a-glance/SKILL.md) | Refresh the registry task checklist with PR and live branch links, also from a registered source checkout |
 | [develop](skills/develop/SKILL.md) | Adaptive workflow orchestration |
 | [research](skills/research/SKILL.md) | Current behavior and source evidence |
 | [design](skills/design/SKILL.md) | Requirements, alternatives and decisions |
