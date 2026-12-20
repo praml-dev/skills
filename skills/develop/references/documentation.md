@@ -1,6 +1,8 @@
 # Documentation
 Read project instructions and any configured documentation repository settings. Use its designated checkout and layout for the documents assigned to it, and read its own instructions before writing. For other documents, prefer issue or change request notes for task context and project docs for durable knowledge. If no issue or change request is available, keep task notes that need to survive in an authorized durable documentation location.
 
+For new dedicated project documentation repositories, prefer the [Praml OKF project profile](okf-project.md). Use it when its marker is present or adoption is explicitly authorized. Preserve existing unmarked formats. In a profile, maintain the canonical task.md as the source of durable task state and link additional concepts when useful.
+
 Reuse existing task documents. When the project uses a task directory, follow [task numbering and collision resolution](task-numbering.md) for new task identities and concurrent allocation. Number individual documents within a task only when useful. Optional temporary files may live under `.agents/artifacts/<task-slug>`, but do not rely on them for durable handover. Record source repository identifiers and revisions, decisions, open questions and verification evidence. Link persistent documents from the task using git-workflow capabilities when available.
 
 Resolve the documentation repository independently of the source repository. Do not assume writing or publication permission or bypass sandbox restrictions. If writing to the durable destination or publishing there is unavailable, return the complete draft to the recipient or coordinator for transfer.

@@ -90,6 +90,8 @@ Declare project-specific rules in AGENTS.md or the agent's equivalent project in
 
 Each new task in a configured task directory has its own directory named with a mandatory four-digit ID prefix, for example `tasks/0042-debian-ubuntu-installer/`. Concurrent allocations are reconciled without overwriting existing tasks: the first allocation in shared history keeps its ID; the other task takes the next free number or a suffix such as `0042b`. See [task numbering](skills/develop/references/task-numbering.md).
 
+For new dedicated project documentation repositories, prefer the [Praml project profile for OKF 0.3](skills/develop/references/okf-project.md). It uses Markdown concepts for project identity, repository discovery, numbered tasks, and durable evidence. Each task has one `task.md` with a separate workflow state; additional concept documents are optional. See the [example bundle](skills/develop/references/okf-example/index.md). Ask `doctor` to initialize or inspect the profile. Existing documentation formats remain supported; migration requires an explicit request.
+
 Without a separate documentation repository, keep durable knowledge in project docs and task-specific notes in issues or change requests when available. Resolve issue trackers and CI independently of Git hosting. See [documentation rules](skills/develop/references/documentation.md) and [provider selection](skills/git-workflow/references/providers.md).
 
 ## License

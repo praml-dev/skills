@@ -5,7 +5,7 @@ description: Coordinate adaptive research, design, planning, implementation and 
 
 # Development workflow
 
-Read project instructions and [documentation rules](references/documentation.md). Inspect existing evidence and decisions. If creating or resuming a task in a configured task directory, resolve its identity and check [task numbering](references/task-numbering.md). Choose the shortest flow that provides sufficient review and verification:
+Read project instructions and [documentation rules](references/documentation.md). Inspect existing evidence and decisions. If creating or resuming a task in a configured task directory, resolve its identity and check [task numbering](references/task-numbering.md). For a project using the [OKF profile](references/okf-project.md), read its project and relevant repository records, capture or resume the canonical task.md, and keep its progress current at meaningful checkpoints and before handover. Choose the shortest flow that provides sufficient review and verification:
 
 - Small, clear, reversible changes: inspect, briefly plan, implement and verify.
 - Normal changes: research current behavior, plan, implement and verify.
