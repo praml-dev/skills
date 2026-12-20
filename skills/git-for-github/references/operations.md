@@ -14,20 +14,8 @@ Use the selected authorized connector's actual schema. CLI examples below assume
 | Read checks | PR checks | gh pr checks NUMBER -R OWNER/REPO |
 | Review | Pull request review | gh pr review NUMBER -R OWNER/REPO --comment --body-file FILE |
 
-## Pull requests and reviews
+## GitHub-specific considerations
 
-Confirm the source branch is published and the target repository and base branch are correct. For forks, explicitly resolve the head owner and repository. Use draft mode when requested. Check for an existing PR before creating another. Use project templates and visual-pr when available.
+Use GitHub PR reviews for anchored findings when supported, rather than ordinary comments for review state. Use workflow run links as evidence for matching checks. Consult visual-pr for change descriptions when appropriate.
 
-Read the diff and reviewed head revision before submitting a review. Use connector support for inline findings when available; otherwise provide a clearly anchored review summary. Do not submit approval or request changes unless authorized. Do not approve your own changes or treat a comment as an approval.
-
-## Checks and publication
-
-Distinguish queued, running, skipped, failed and successful checks. Read checks for the intended revision; do not infer success from an empty list. Use workflow run links when available.
-
-Use git-workflow for local Git and branch publication. For connector-only changes, prefer atomic tree/commit operations when supported, followed by an authorized branch update. Preserve concurrent changes; use expected-head checks where available.
-
-Merge only when explicitly authorized by project policy and the user, using the requested strategy and verified head revision. Do not bypass required checks, reviews or branch protection. Report the resulting merge state and revision; otherwise leave the request open.
-
-## Handoff
-
-If a capability is unavailable, return the repository, operation, issue/PR identifier or source and target branches, expected revision, draft content and evidence. Do not claim publication succeeded until the provider confirms it.
+GitHub-specific operations follow the [shared collaboration rules](../../git-workflow/references/capabilities.md).

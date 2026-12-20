@@ -11,6 +11,6 @@ Prioritize actionable defects introduced or exposed by the change. Trace behavio
 
 Do not modify code during review unless separately requested. Run relevant authorized checks when useful and report actual results. If evidence is incomplete, state the limitation.
 
-Report findings first, ordered by severity. For each include severity, concise title, file and line range, affected scenario, impact and suggested correction. Use Critical, High, Medium or Low based on impact and likelihood. Consolidate duplicates. If no actionable findings are found, say so and identify remaining verification gaps.
+Report findings first, ordered by severity. For each include severity, concise title, file and line range, affected scenario, impact and suggested correction. Use the checklist's severity definitions. Consolidate duplicates. If no actionable findings are found, say so and identify remaining verification gaps.
 
-Publish only when authorized through git-workflow and the selected provider skill. Bind review to the inspected revision. Never approve your own changes. If publication is unavailable, return anchored findings to the coordinator.
+Bind review to the inspected revision and follow git-workflow for authorized publication. Do not approve your own changes. Follow the [documentation rules](../develop/references/documentation.md) when recording task findings.

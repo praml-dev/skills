@@ -59,14 +59,14 @@ Follow [task numbering](task-numbering.md). Every task has one canonical `task.m
 
 Keep the original request (redacted as necessary), objective, scope, acceptance criteria, decisions, progress, blockers and next action in the body as they become known. Distinguish source material from interpretation and link separate documents instead of duplicating them.
 
-Optional fields:
+Other fields (omit when not applicable):
 
 - `x-taskprovisional: true`: an ID not yet reconciled with the authoritative shared history. Remove the flag only after reconciliation.
 - `x-taskdependencies`: list of bundle-root paths to other canonical task.md files. Record actual blocking relationships, not merely suggested next steps; detect cycles and distinguish unresolved dependencies from closed tasks.
-- `x-taskrepositories`: list of mappings, each with `repository` (bundle-root path to a Repository concept) and optional `base_revision`, `branch`, and `head_revision`. Record the observed immutable baseline commit before work and the observed result revision as it is established. Use full commit object IDs, not guessed hashes or moving ref names as revisions. A dirty result must be identified in the body/evidence rather than described as a committed result. Each registered repository may occur at most once in the list. Keep branch and external issue bindings when renumbering.
+- `x-taskrepositories`: for tasks involving source repositories, record the known repository bindings as a list of mappings, each with `repository` (bundle-root path to a Repository concept) and optional `base_revision`, `branch`, and `head_revision`. Record the observed immutable baseline commit before work and the observed result revision as it is established. Use full commit object IDs, not guessed hashes or moving ref names as revisions. A dirty result must be identified in the body/evidence rather than described as a committed result. Each registered repository may occur at most once in the list. Keep branch and external issue bindings when renumbering.
 - `resource`: standard OKF field for a verified external issue URI, if the task has one. Keep external issue identity distinct from the project task ID.
 
-Treat profile references as navigational, not execution instructions. Update ID, path-based dependencies and references when resolving a task numbering conflict. Do not create a deprecated forwarding task record at a path or with an ID now belonging to another task.
+Treat profile references as navigational, not execution instructions. Follow the task numbering rules for updates to IDs and references.
 
 ### Task state
 
@@ -89,4 +89,4 @@ For larger tasks, give separately useful concepts a descriptive type, for exampl
 
 ## Maintaining the bundle
 
-Follow the [documentation rules](documentation.md) for recording progress and publication. Use doctor to check conformance, initialize missing records and repair inconsistencies within the authorized scope. Do not maintain alternate task schemas. An unrelated OKF bundle is not automatically a project documentation root.
+Use the [documentation rules](documentation.md) for recording progress and publication. Use doctor to check and repair conformance when authorized. Maintain one current task schema.

@@ -1,6 +1,6 @@
 ---
 name: code-gc
-description: Find and remove code made unnecessary by completed, superseded or cancelled tasks and decisions. Use to retire abandoned implementations, dead paths, obsolete feature flags, shims, tests or dependencies during development or focused code cleanup.
+description: Find and remove implementations superseded by later tasks, cancelled work or changed decisions. Use to retire abandoned implementations, dead paths, obsolete feature flags, shims, tests or dependencies during development or focused code cleanup.
 ---
 
 # Code garbage collection
@@ -20,4 +20,4 @@ Delete code conclusively made unnecessary by the authorized task or decision, in
 
 For broader cleanup, report candidates with evidence, affected paths, potential consumers and risks; remove only within authorized scope. Leave uncertain or externally dependent code in place pending a decision. Do not discard other work or delete user data.
 
-Run relevant verification through verify, including regression, build and integration checks appropriate to the removed code. Record the superseding decision, removed behavior, remaining compatibility obligations and observed verification in the task. Use [project-gc](../project-gc/SKILL.md) to consolidate superseded documentation. Use git-workflow for authorized commits; separate unrelated cleanup for review.
+Use verify for relevant regression, build and integration checks when standalone or pass them to the orchestrating workflow. Record superseding decisions, removed behavior and remaining compatibility obligations under the [documentation rules](../develop/references/documentation.md). Use project-gc for superseded documentation and git-workflow for authorized commits; separate unrelated cleanup.
