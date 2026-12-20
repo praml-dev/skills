@@ -29,4 +29,4 @@ Within authorized changes, clean up superseded artifacts and code at meaningful 
 
 Use git-workflow for Git and hosted collaboration; use visual-pr for change descriptions when appropriate. If a skill is unavailable, state the limitation and follow project instructions without claiming it was loaded.
 
-Update the canonical task according to the documentation rules. Report completed scope, verification, blockers and next steps.
+Follow the [change delivery default](../git-workflow/SKILL.md#deliver-changes). Update the canonical task according to the documentation rules. Report completed scope, verification, blockers and next steps.
