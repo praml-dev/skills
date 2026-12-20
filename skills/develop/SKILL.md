@@ -17,12 +17,13 @@ Load the current instructions of selected skills via native discovery or their s
 - [design](../design/SKILL.md): resolve product or technical choices.
 - [plan](../plan/SKILL.md): verifiable increments.
 - [implement](../implement/SKILL.md): authorized changes.
-- [project-gc](../project-gc/SKILL.md): remove redundant or obsolete project artifacts within scope.
+- [project-gc](../project-gc/SKILL.md): remove redundant or obsolete project documentation and non-code artifacts.
+- [code-gc](../code-gc/SKILL.md): remove implementations superseded by tasks or decisions.
 - [verify](../verify/SKILL.md): acceptance coverage and observed results.
 - [code-review](../code-review/SKILL.md): independent review when required or useful.
 - [handover](../handover/SKILL.md): resumable state when transferring or pausing.
 
-At each meaningful checkpoint, remove obsolete information and artifacts introduced or superseded by the task, rather than accumulating transitional instructions or duplicate records. Before final verification, perform a proportional cleanup using project-gc; a brief check is enough for simple changes. Report broader cleanup candidates without expanding scope. Use doctor for readiness and deficiencies, and retro for recurring friction; neither is a mandatory phase.
+At each meaningful checkpoint, remove obsolete information, artifacts and code introduced or superseded by the task. Before final verification, use project-gc for project records and code-gc for implementation cleanup where relevant; a brief check is enough for simple changes. Report broader cleanup candidates without expanding scope. Use doctor for readiness and deficiencies, and retro for recurring friction; neither is a mandatory phase.
 
 Respect phase-only requests. Pass requirements, decisions, revisions and artifacts between phases. Reuse valid evidence; return to earlier phases when assumptions fail. Obtain agreement on fundamental decisions before implementing affected work. Escalate as uncertainty or risk increases. Separate sessions and delegation are optional.
 

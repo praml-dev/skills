@@ -16,7 +16,7 @@ Upstream: [humanlayer/skills](https://github.com/humanlayer/skills), reviewed co
 
 - verify, code-review and handover: explicit evidence, independent review and resumable transfer.
 - git-workflow and provider skills for GitHub, GitLab and Codeberg/Forgejo: local Git separated from hosted collaboration, with coordinator handoff and independent issue tracker/CI resolution.
-- retro, doctor and project-gc: task-based learning, project diagnostics and regular cleanup of obsolete artifacts.
+- retro, doctor, project-gc and code-gc: task-based learning, project diagnostics and regular cleanup of obsolete documentation and implementations.
 - OKF project and repository records, numbered tasks with collision reconciliation, a central Bash installer and user-controlled updates for Pi, Codex CLI and Claude Code.
 
 The upstream research questions, research, design discussion, product requirements, technical design, implementation outline and implementation phases are represented as flexible instructions, not separate mandatory create/iterate commands. Five optional specialist roles are incorporated into research and implement. Upstream's fixed per-phase numbered files and metadata schema, fresh-session defaults, host-specific XML tags, Claude plugin manifests, duplicated templates, upstream automation scripts and executable CI templates are not carried over.

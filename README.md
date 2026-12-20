@@ -60,7 +60,8 @@ Use the orchestrator for end-to-end work or individual skills for particular pha
 | [handover](skills/handover/SKILL.md) | Resumable task context |
 | [retro](skills/retro/SKILL.md) | Evidence-based improvement after a task or session |
 | [doctor](skills/doctor/SKILL.md) | Project diagnostics and authorized repairs |
-| [project-gc](skills/project-gc/SKILL.md) | Remove redundant and obsolete project artifacts |
+| [project-gc](skills/project-gc/SKILL.md) | Remove redundant documentation and project artifacts |
+| [code-gc](skills/code-gc/SKILL.md) | Remove obsolete implementations from past decisions |
 | [git-workflow](skills/git-workflow/SKILL.md) | Local Git and collaboration routing |
 | [git-for-github](skills/git-for-github/SKILL.md) | GitHub collaboration |
 | [git-for-gitlab](skills/git-for-gitlab/SKILL.md) | GitLab collaboration |
@@ -69,7 +70,7 @@ Use the orchestrator for end-to-end work or individual skills for particular pha
 | [visual-pr](skills/visual-pr/SKILL.md) | Visual change request descriptions |
 | [improve-agents-md](skills/improve-agents-md/SKILL.md) | Concise project instructions |
 
-Use `doctor` to inspect readiness and diagnose deficiencies, `retro` to learn from actual outcomes, and `project-gc` to eliminate obsolete or redundant artifacts. Cleanup within the task's scope is part of `develop`; request a project-wide GC when needed. Standalone diagnostics, retrospectives and broader cleanup default to reporting unless changes are authorized.
+Use `doctor` to inspect readiness and diagnose deficiencies, `retro` to learn from actual outcomes, `project-gc` to eliminate redundant documentation and project artifacts, and `code-gc` to remove implementations superseded by earlier tasks and decisions. Cleanup within the task's scope is part of `develop`; request broader GC when needed. Standalone diagnostics, retrospectives and broader cleanup default to reporting unless changes are authorized.
 
 ### Project documentation
 

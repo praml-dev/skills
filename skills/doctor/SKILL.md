@@ -22,7 +22,7 @@ When asked to initialize or repair project documentation, use the [OKF project p
 Inspection and reporting are the default. If the user asks to fix findings, apply authorized, evidence-backed corrections within scope:
 
 - Use improve-agents-md to create missing project instructions or correct existing ones. Respect the project's chosen instruction file and scoped rules; do not create duplicate instructions merely to support another agent.
-- Correct demonstrably stale paths, references, documented commands and project metadata. Use project-gc for authorized removal of obsolete or redundant artifacts. Preserve unrelated work and deliberate conventions; do not invent facts or remove requirements to make the report look clean.
+- Correct demonstrably stale paths, references, documented commands and project metadata. Use project-gc or code-gc for authorized removal of obsolete documentation or implementations respectively. Preserve unrelated work and deliberate conventions; do not invent facts or remove requirements to make the report look clean.
 - Use develop for changes requiring implementation, tests or substantial restructuring. Ask before changing policy, resolving ambiguous requirements, adding infrastructure, modifying shared configuration or altering security and authorization boundaries.
 
 Do not install dependencies, initialize repositories, change Git remotes, create accounts or publish changes just because a diagnostic suggests doing so. Respect project and sandbox permissions; hand off blocked work to the coordinator.
