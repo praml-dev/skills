@@ -2,7 +2,7 @@
 
 Inspect status, current branch, remotes, relevant history and worktrees before changing state. Preserve unrelated edits and staged changes. Do not assume main/master or origin.
 
-Use full-history Git checkouts for research and development. Verify history is complete before comparing revisions or creating task worktrees. If history is incomplete, fetch the complete history from the authorized remote if permitted and reachable; otherwise report the blocker instead of relying on missing ancestry.
+For local research and development, use full-history Git checkouts. Verify history is complete before comparing ancestry or creating task worktrees. Remote-only inspection may use verified remote revisions and relevant history without creating a checkout. If history is incomplete, fetch the complete history from the authorized remote if permitted and reachable; otherwise report the blocker instead of relying on missing ancestry.
 
 Follow project-specific branch and worktree policy. When using a task branch or worktree, create it from the configured base. Keep concurrent task branches and worktree paths distinct. If the project requires a shared checkout, coordinate concurrent edits there. Avoid modifying another task's checkout. Fetch authorized remotes when freshness matters; report stale information when offline.
 

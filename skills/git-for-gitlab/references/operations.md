@@ -14,18 +14,8 @@ Use the authorized connector's actual schema. CLI examples assume glab is instal
 | Read checks | Pipelines and jobs | glab ci list -R PROJECT; inspect the matching pipeline and jobs |
 | Review | Merge request discussion | Use supported review/discussion capabilities or return anchored findings |
 
-## Merge requests and reviews
+## GitLab-specific considerations
 
-Distinguish project-scoped IIDs from global IDs. Confirm the published source revision and target project/branch, especially for forks. Verify cross-project targeting explicitly before creating an MR. Check existing requests to avoid duplicates. Honor draft preference and project templates.
+Distinguish project-scoped IIDs from global IDs; verify cross-project MR targeting. Review/discussion and approval capabilities vary by instance and edition. Distinguish branch, merge request and merged-results pipelines when matching jobs to an MR. Respect merge trains when applicable.
 
-Review the actual diff and head revision. Use inline discussions when supported, otherwise provide anchored findings. Approval and requests for changes require authorization; do not approve your own changes or treat a note as approval. Do not assume approval rules or features are identical across GitLab editions.
-
-## Pipelines and publication
-
-Match pipeline results to the intended commit and MR context; distinguish branch, merge request and merged-results pipelines. Report pending, manual, skipped, canceled and failed jobs accurately. An empty pipeline list is not success.
-
-Use git-workflow for local Git and branch publication. For connector-only changes, prefer atomic multi-file commits if supported and preserve concurrent edits. Merge only with explicit authorization, the requested strategy and verified head revision; respect protected branches, approvals, merge trains and required checks. Do not bypass them.
-
-## Handoff
-
-If a capability is unavailable, return instance, project, operation, IID or source/target branches, expected revision, draft content and evidence. Never claim publication or approval without provider confirmation.
+GitLab-specific operations follow the [shared collaboration rules](../../git-workflow/references/capabilities.md).

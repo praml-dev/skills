@@ -9,7 +9,7 @@ Inspect the target instructions, relevant ancestor and nested instruction files,
 
 ## Organize by relevance
 
-Keep foundational context concise: project identity, important directories, stack, mandatory constraints and a reference to the project documentation root. Preserve all existing commands and their prerequisites unless the user approves removing obsolete ones. Flag unverified commands rather than inventing replacements.
+Keep foundational context concise: project identity if needed locally, important directories, stack, mandatory constraints and a reference to the project documentation root. Retain valid commands and prerequisites; correct or remove demonstrably obsolete commands within authorized scope. Flag unverified commands rather than inventing replacements.
 
 Use ordinary Markdown headings and explicit narrow conditions for domain guidance. For example:
 
@@ -26,6 +26,6 @@ Separate durable project guidance from temporary task notes. Use scoped nested i
 
 ## Review and apply
 
-Compare the proposed instructions with the original. Identify removed, moved, added and changed requirements. Resolve contradictions with the user rather than choosing silently. Verify referenced paths and commands against available evidence. Ask before changing policy or weakening mandatory constraints.
+Compare the resulting instructions with the original and verify paths and commands against evidence. Correct factual inconsistencies within scope; ask about unresolved policy conflicts or changes to mandatory constraints.
 
-Apply the authorized edits, preserving unrelated changes. Report the resulting paths, material changes and unresolved questions. Follow the project's contribution workflow; do not publish or merge without authorization.
+Report the resulting paths, material changes and unresolved questions. Follow git-workflow for authorized publication.

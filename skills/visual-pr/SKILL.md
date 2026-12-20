@@ -5,8 +5,13 @@ description: Prepare or improve concise visual pull request or merge request des
 
 # Describe a change request
 
-Read project instructions, [description template](references/pr_description_template.md) and the show-me skill if available. Use git-workflow to identify the task, branch, base and existing change request. Read the ticket, relevant documents, complete diff and surrounding code.
+Read project instructions, use git-workflow to resolve the task, branch, base and existing change request, and inspect relevant documents and the complete diff.
 
-Draft the description using the template and mandatory project sections. Choose focused schemas, contracts, types, pseudocode, trees or flows. Prefer diffs for existing structures and complete views for new ones. Use inline Markdown; use Mermaid only when supported by the target renderer. Link artifacts only when accessible to reviewers.
+Preserve mandatory project sections; organize the relevant content around:
 
-Publish only when authorized through git-workflow or the coordinator. Do not commit, push or create a change request merely to describe a change. If publication is unavailable, return the complete draft. Save local copies only if project conventions require them. Confirm actual publication and report the change request URL and concise summary.
+- **Why:** problem and intended outcome; link the task and relevant documents.
+- **Change outline:** smallest useful visual of the changed contracts, types, structure or flow. Load [show-me](../show-me/SKILL.md) when useful; prefer focused diffs for existing structures and complete views for new ones. Use inline Markdown and supported renderers; link only accessible artifacts.
+- **Verification:** actual checks, results, risks or remaining acceptance work.
+- **Reviewer notes:** warnings, migrations, constraints or deliberate omissions only when relevant.
+
+Return a complete draft or publish an authorized description update via git-workflow. Do not create a request, commit or push merely to describe a change. Save local copies only if project conventions require them. Report the confirmed URL when published.

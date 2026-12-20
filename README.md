@@ -44,7 +44,7 @@ Ask for a task in natural language or explicitly select a skill. For example:
 | Codex CLI | `$develop Add pagination` |
 | Claude Code | `/develop Add pagination` |
 
-Use the orchestrator for end-to-end work or individual skills for particular phases. No additional MCP server, subagent extension or hosting service is required for local workflows. Claude Code may already provide a bundled code-review skill; the personal skill takes precedence in supported versions. Check the agent's skill list if names collide. See [Pi](https://pi.dev/docs/latest/skills), [Codex](https://developers.openai.com/codex/skills) and [Claude Code](https://code.claude.com/docs/en/skills) for discovery details.
+Use the orchestrator for end-to-end work or individual skills for particular phases. No additional MCP server, subagent extension or hosting service is required for local workflows. If skill names collide, check which skill the agent actually discovers. See [Pi](https://pi.dev/docs/latest/skills), [Codex](https://developers.openai.com/codex/skills) and [Claude Code](https://code.claude.com/docs/en/skills) for discovery details.
 
 ### Skills
 
@@ -70,31 +70,15 @@ Use the orchestrator for end-to-end work or individual skills for particular pha
 | [visual-pr](skills/visual-pr/SKILL.md) | Visual change request descriptions |
 | [improve-agents-md](skills/improve-agents-md/SKILL.md) | Concise project instructions |
 
-Use `doctor` to inspect readiness and diagnose deficiencies, `retro` to learn from actual outcomes, `project-gc` to eliminate redundant documentation and project artifacts, and `code-gc` to remove implementations superseded by earlier tasks and decisions. Cleanup within the task's scope is part of `develop`; request broader GC when needed. Standalone diagnostics, retrospectives and broader cleanup default to reporting unless changes are authorized.
+Cleanup is part of `develop`; request broader project-gc or code-gc when needed. Standalone diagnosis, retro and broader cleanup default to reporting unless changes are authorized.
 
 ### Project documentation
 
 Use the [OKF 0.3 project profile](skills/develop/references/okf-project.md) for durable project and task records, either in a dedicated project repository or within a source repository. See the [example bundle](skills/develop/references/okf-example/index.md).
 
-```text
-project/
-├── index.md
-├── AGENTS.md
-├── project.md
-├── repositories/
-│   └── application.md
-└── tasks/
-    └── 0042-debian-ubuntu-installer/
-        └── task.md
-```
+The project record and repository catalogue define discovery; each numbered task, e.g. `tasks/0042-debian-ubuntu-installer/task.md`, holds its own state and evidence. The first allocation in authoritative shared history keeps its ID; collisions take the next free number or a suffix. See [task numbering](skills/develop/references/task-numbering.md).
 
-- **AGENTS.md:** project-specific instructions and repository access/publication rules; source repositories may point to the project documentation root.
-- **project.md and repositories/:** project identity, repository discovery, roles and shared branches.
-- **tasks/:** numbered task directories, each with a canonical task.md. Short OKF extension fields such as `x-taskid` and `x-taskstate` identify the task and its workflow state. Additional documents are optional.
-
-Concurrent allocations are reconciled without overwriting existing tasks: the first allocation in shared history keeps its ID; the other task takes the next free number or a suffix such as `0042b`. See [task numbering](skills/develop/references/task-numbering.md).
-
-Use doctor to initialize, inspect or repair project documentation. Keep external issues and change requests linked to task records rather than duplicating them. Resolve issue trackers and CI independently of Git hosting. See [documentation rules](skills/develop/references/documentation.md) and [provider selection](skills/git-workflow/references/providers.md).
+Use doctor to initialize or repair documentation, and the [documentation rules](skills/develop/references/documentation.md) for durable records and handover. Resolve issue trackers and CI independently of Git hosting; see [provider selection](skills/git-workflow/references/providers.md).
 
 ## License
 
