@@ -9,7 +9,7 @@ skill="$src/skills/at-a-glance/SKILL.md"
 grep -Fq 'The current committed `x-taskstate` is the sole authority' "$skill"
 grep -Fq 'carry that existing entry forward as data' "$skill"
 grep -Fq 'without sending the entry or task body to the model' "$skill"
-grep -Fq 'refresh only those indicators for the existing PR targets inside Codemode' "$skill"
+grep -Fq 'refresh only the PR merge-state indicators inside Codemode; preserve PR numbers and URLs' "$skill"
 grep -Fq 'Once done, always done' "$skill" && exit 1 || :
 grep -Fq '**Open**' "$skill"
 grep -Fq '**Cancelled**' "$skill"
