@@ -173,11 +173,14 @@ function carriedRows(previous) {
     });
     requireThat([...prPart.matchAll(prRow)].map(x => x[0]).join(', ') === prPart && distinct(prs, p => p.key).length === prs.length,
       `Invalid carried PR group: ${identity}`);
-    const part = suffix.split('· Branches: ')[1] ?? '';
-    const matches = [...part.matchAll(branchRow)];
+    const branchMarker = '· Branches: ';
+    const branchIndex = suffix.indexOf(branchMarker);
+    const branchPart = branchIndex < 0 ? '' : suffix.slice(branchIndex + branchMarker.length);
+    const branchOffset = branchIndex < 0 ? null : line.length - suffix.length + branchIndex + branchMarker.length;
+    const matches = [...branchPart.matchAll(branchRow)];
     const branches = matches.map(x => link(x[2], 'branch'));
-    requireThat(matches.map(x => x[0]).join(', ') === part && branches.every(Boolean), `Invalid carried branch group: ${identity}`);
-    rows.set(identity, { line, path: decodeURIComponent(path), prs, branches, prPart, prOffset });
+    requireThat(matches.map(x => x[0]).join(', ') === branchPart && branches.every(Boolean), `Invalid carried branch group: ${identity}`);
+    rows.set(identity, { line, path: decodeURIComponent(path), prs, branches, prPart, prOffset, branchOffset });
   }
   return rows;
 }
@@ -306,10 +309,20 @@ function render(tasks, prs, outcomes, revision, checked_at) {
     if (!items.length) lines.push('None.');
     for (const t of items) {
       if (t.old) {
-        const { line, prPart, prOffset } = t.old;
+        const { line, prPart, prOffset, branchOffset } = t.old;
+        const retainedBranches = t.old.branches.filter(b => outcomes.get(branchKey(b)) !== 'absent');
+        let carried = line;
+        if (retainedBranches.length !== t.old.branches.length) {
+          const start = branchOffset - ' · Branches: '.length;
+          const links = retainedBranches.map(b => {
+            const name = b.ref.slice('refs/heads/'.length);
+            return `[${md(name)}](https://${b.host}/${b.repo}${hosts[b.host].branch}${asPath(name)})`;
+          }).join(', ');
+          carried = line.slice(0, start) + (links ? ' · Branches: ' + links : '');
+        }
         let i = 0;
         const updated = prPart.replace(prRow, (_, prefix) => prefix + symbol(t.old.prs[i++]));
-        lines.push(prPart ? line.slice(0, prOffset) + updated + line.slice(prOffset + prPart.length) : line);
+        lines.push(prPart ? carried.slice(0, prOffset) + updated + carried.slice(prOffset + prPart.length) : carried);
         continue;
       }
       const status = section === 'Open' ? openState(t.state)[1] : section;
