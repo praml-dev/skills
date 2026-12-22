@@ -50,7 +50,7 @@ Ask for a task in natural language or explicitly select a skill. For example:
 | Codex CLI | `$develop Add pagination` |
 | Claude Code | `/develop Add pagination` |
 
-Use the orchestrator for end-to-end work or individual skills for particular phases. No additional MCP server, subagent extension or hosting service is required for local workflows. If skill names collide, check which skill the agent actually discovers. See [Pi](https://pi.dev/docs/latest/skills), [Codex](https://developers.openai.com/codex/skills) and [Claude Code](https://code.claude.com/docs/en/skills) for discovery details.
+Use `develop` to plan and schedule end-to-end work, or use individual skills for particular phases. Development handoffs include the next implementation prompt and recommended model and thinking settings; the operator can schedule the worker or authorize the agent to launch it. No additional MCP server, subagent extension or hosting service is required for local workflows. If skill names collide, check which skill the agent actually discovers. See [Pi](https://pi.dev/docs/latest/skills), [Codex](https://developers.openai.com/codex/skills) and [Claude Code](https://code.claude.com/docs/en/skills) for discovery details.
 
 ### Skills
 
@@ -65,7 +65,7 @@ Use the orchestrator for end-to-end work or individual skills for particular pha
 | [verify](skills/verify/SKILL.md) | Tests and verification evidence |
 | [code-review](skills/code-review/SKILL.md) | Review findings and regressions |
 | [handover](skills/handover/SKILL.md) | Resumable task context |
-| [retro](skills/retro/SKILL.md) | Evidence-based improvement after a task or session |
+| [retro](skills/retro/SKILL.md) | Concrete, verifiable improvements after a task or session |
 | [doctor](skills/doctor/SKILL.md) | Project diagnostics and authorized repairs |
 | [project-gc](skills/project-gc/SKILL.md) | Remove redundant documentation and project artifacts |
 | [code-gc](skills/code-gc/SKILL.md) | Remove obsolete implementations from past decisions |
