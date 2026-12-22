@@ -1,0 +1,10 @@
+{
+  "name": "praml-at-a-glance",
+  "private": true,
+  "dependencies": {
+    "yaml": "2.9.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
