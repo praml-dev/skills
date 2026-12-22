@@ -132,7 +132,7 @@ test('pins committed canonical tasks, verifies exact refs in the correct fork, a
   assert.deepEqual(meta(md).tasks, result.tasks);
 });
 
-test('keeps done row bytes except symbols, reopens from current state, and skips provenance-only rewrites', async t => {
+test('prunes confirmed-absent done branches, reopens from current state, and skips provenance-only rewrites', async t => {
   const f = fixture(t);
   await refresh(f.options);
   f.commit();
@@ -145,7 +145,9 @@ test('keeps done row bytes except symbols, reopens from current state, and skips
   f.live.set('acme/source', new Set());
   f.commit();
   const outcome = await refresh(f.options);
-  assert.equal(row(f.read(), '0001'), row(initial, '0001').replace('🔍', '✅'));
+  assert.equal(outcome.status, 'updated');
+  assert.match(row(f.read(), '0001'), /\[#7\].*✅$/);
+  assert.doesNotMatch(row(f.read(), '0001'), / · Branches: /);
   assert.deepEqual(outcome.gaps.carriedNotLive.targets, [{ repo: 'github.com/acme/source', ref: 'refs/heads/finished' }]);
   assert.deepEqual(f.queried.at(-1), [7, 8, 9]);
   f.put('tasks/0001-done/task.md', task('0001', 'title: Reopened\nx-taskstate: ready\n', `${github}/pull/10`));
@@ -155,6 +157,17 @@ test('keeps done row bytes except symbols, reopens from current state, and skips
   assert.match(row(f.read(), '0001'), /- \[ \] \[0001 – Reopened\].*Ready.*\[#10\].*❓/);
   assert.match(row(f.read(), '0003'), /- \[x\] \[0003 – Newly done\]/);
   assert.doesNotMatch(f.read(), /\[#7\]/);
+});
+
+test('retains carried done branches when remote verification is unavailable', async t => {
+  const f = fixture(t);
+  await refresh(f.options);
+  f.commit();
+  const initialRow = row(f.read(), '0001');
+  const result = await refresh({ ...f.options, async lookupRefs() { throw new Error('simulated unavailable remote'); } });
+  assert.equal(result.status, 'updated');
+  assert.equal(row(f.read(), '0001'), initialRow);
+  assert.deepEqual(result.gaps.carriedNotLive.targets, [{ repo: 'github.com/acme/source', ref: 'refs/heads/finished' }]);
 });
 
 test('reports failed remote observations as unverified, not absent', async t => {
